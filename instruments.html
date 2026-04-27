@@ -1,0 +1,1834 @@
+﻿<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Theme must be applied BEFORE any render-blocking resource -->
+    <script>
+      (function () {
+        var t = localStorage.getItem('propvault-theme');
+        if (!t) {
+          t = window.matchMedia('(prefers-color-scheme: light)').matches
+            ? 'light'
+            : 'dark';
+        }
+        document.documentElement.classList.remove('light', 'dark');
+        document.documentElement.classList.add(t);
+      })();
+    </script>
+    <meta name="description" content="PropVault – Professional Prop Firm & Funded Trading Dashboard for traders and prop firms.">
+    <meta name="keywords" content="prop firm, funded trading, dashboard, trading platform, prop vault">
+    <meta name="author" content="PropVault">
+    <title>PropVault – Prop Firm & Funded Trading Dashboard</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link rel="icon" href="assets/images/favicon.ico">
+    <link href="css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Phosphor Icons -->
+    <script src="%40phosphor-icons/web%402.1.1/src/index.js"></script>
+  <link href="assets/css/index.css" rel="stylesheet"></head>
+  <body class="bg-app-bg text-text font-['Inter']">
+    <!-- ====================================================================
+       APP SHELL
+       ==================================================================== -->
+    <div id="app" class="relative min-h-dvh">
+      <!-- ==================================================================
+         SIDEBAR – Desktop fixed / Mobile off-canvas drawer
+         ================================================================== -->
+<aside id="sidebar" class="fixed top-0 left-0 z-50 h-full bg-card border-r border-border sidebar-transition flex flex-col max-lg:-translate-x-full max-lg:w-[260px] lg:translate-x-0 lg:w-[260px]" role="navigation" aria-label="Main navigation">
+  <!-- ── Brand ────────────────────────────────────────────────────── -->
+  <div class="flex items-center justify-between h-20 px-5 border-b border-border shrink-0">
+    <a href="index.htm" class="flex items-center gap-2.5 overflow-hidden" aria-label="PropVault Home">
+      <img src="assets/images/logo.png" alt="PropVault" class="sidebar-logo-dark">
+      <img src="assets/images/logo2.png" alt="PropVault" class="sidebar-logo-light">
+    </a>
+    <!-- Collapse toggle (desktop only) -->
+    <button id="sidebar-collapse-btn" class="hidden lg:flex items-center justify-center w-8 h-8 rounded-lg text-muted hover:text-heading hover:bg-subtle transition-colors duration-200 shrink-0" aria-label="Toggle sidebar">
+      <i class="ph-bold ph-caret-line-left text-sm transition-transform duration-300"></i>
+    </button>
+  </div>
+
+  <!-- ── Navigation ───────────────────────────────────────────────── -->
+  <nav class="flex-1 overflow-y-auto overflow-x-hidden py-4 px-3 space-y-1" id="sidebar-nav">
+    <!-- ─── CORE ───────────────────────────────────────────────── -->
+    <div class="sidebar-group" data-group="core">
+      <p class="sidebar-section-label px-3 mb-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted/50">
+        Core
+      </p>
+
+      <!-- Dashboard -->
+      <div class="sidebar-menu-item" data-menu="dashboard">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap">
+            <i class="ph-bold ph-squares-four text-lg text-accent"></i>
+          </span>
+          <span class="sidebar-label flex-1 text-left truncate">Dashboard</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <!-- Submenu (accordion in expanded / floating in collapsed) -->
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="index.htm" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Overview</span>
+          </a>
+          <a href="live-stats.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Live Stats</span>
+          </a>
+          <a href="alerts-flags.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Alerts &amp; Flags</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── TRADING ────────────────────────────────────────────── -->
+    <div class="sidebar-group" data-group="trading">
+      <p class="sidebar-section-label px-3 mb-3 mt-6 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted/50">
+        Trading
+      </p>
+
+      <!-- Trading -->
+      <div class="sidebar-menu-item" data-menu="trading">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap"><i class="ph-bold ph-chart-line-up text-lg text-accent-blue"></i></span>
+          <span class="sidebar-label flex-1 text-left truncate">Trading</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="trade-history.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Trade History</span>
+          </a>
+          <a href="positions.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Positions</span>
+          </a>
+          <a href="orders.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Orders</span>
+          </a>
+          <a href="instruments.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Instruments</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Performance -->
+      <div class="sidebar-menu-item" data-menu="performance">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap"><i class="ph-bold ph-trophy text-lg text-neon-purple"></i></span>
+          <span class="sidebar-label flex-1 text-left truncate">Performance</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="pnl-analytics.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">PnL Analytics</span>
+          </a>
+          <a href="win-rate.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Win Rate &amp; Streaks</span>
+          </a>
+          <a href="equity-curve.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Equity Curve</span>
+          </a>
+          <a href="session-breakdown.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Session Breakdown</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── CHALLENGES ─────────────────────────────────────────── -->
+    <div class="sidebar-group" data-group="challenges">
+      <p class="sidebar-section-label px-3 mb-3 mt-6 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted/50">
+        Challenges
+      </p>
+
+      <div class="sidebar-menu-item" data-menu="challenges">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap"><i class="ph-bold ph-flag-banner text-lg text-warn"></i></span>
+          <span class="sidebar-label flex-1 text-left truncate">Challenges</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="available-challenges.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Available Challenges</span>
+          </a>
+          <a href="my-challenge-status.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">My Challenge Status</span>
+          </a>
+          <a href="rules-objectives.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Rules &amp; Objectives</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── FUNDED ACCOUNTS ────────────────────────────────────── -->
+    <div class="sidebar-group" data-group="funded-accounts">
+      <p class="sidebar-section-label px-3 mb-3 mt-6 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted/50">
+        Funded Accounts
+      </p>
+
+      <div class="sidebar-menu-item" data-menu="funded-accounts">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap"><i class="ph-bold ph-wallet text-lg text-accent"></i></span>
+          <span class="sidebar-label flex-1 text-left truncate">Funded Accounts</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="my-funded-accounts.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">My Funded Accounts</span>
+          </a>
+          <a href="account-limits.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Account Limits</span>
+          </a>
+          <a href="scaling-plan.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Scaling Plan</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── RISK & COMPLIANCE ──────────────────────────────────── -->
+    <div class="sidebar-group" data-group="risk-compliance">
+      <p class="sidebar-section-label px-3 mb-3 mt-6 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted/50">
+        Risk &amp; Compliance
+      </p>
+
+      <!-- Risk Center -->
+      <div class="sidebar-menu-item" data-menu="risk-center">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap"><i class="ph-bold ph-shield-warning text-lg text-negative"></i></span>
+          <span class="sidebar-label flex-1 text-left truncate">Risk Center</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="daily-drawdown.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Daily Drawdown</span>
+          </a>
+          <a href="max-drawdown.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Max Drawdown</span>
+          </a>
+          <a href="risk-violations.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Risk Violations</span>
+          </a>
+          <a href="risk-calculator.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Risk Calculator</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- KYC / Verification -->
+      <div class="sidebar-menu-item" data-menu="kyc">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap"><i class="ph-bold ph-identification-card text-lg text-accent-blue"></i></span>
+          <span class="sidebar-label flex-1 text-left truncate">KYC / Verification</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="identity-verification.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Identity Verification</span>
+          </a>
+          <a href="documents.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Documents</span>
+          </a>
+          <a href="verification-status.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Verification Status</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── PAYOUTS ────────────────────────────────────────────── -->
+    <div class="sidebar-group" data-group="payouts">
+      <p class="sidebar-section-label px-3 mb-3 mt-6 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted/50">
+        Payouts
+      </p>
+
+      <div class="sidebar-menu-item" data-menu="payouts">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap"><i class="ph-bold ph-money text-lg text-accent"></i></span>
+          <span class="sidebar-label flex-1 text-left truncate">Payouts</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="request-payout.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Request Payout</span>
+          </a>
+          <a href="payout-history.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Payout History</span>
+          </a>
+          <a href="payment-methods.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Payment Methods</span>
+          </a>
+          <a href="tax-invoice.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Tax / Invoice Details</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── COMMUNITY & SUPPORT ────────────────────────────────── -->
+    <div class="sidebar-group" data-group="community-support">
+      <p class="sidebar-section-label px-3 mb-3 mt-6 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted/50">
+        Community &amp; Support
+      </p>
+
+      <!-- Support -->
+      <div class="sidebar-menu-item" data-menu="support">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap"><i class="ph-bold ph-headset text-lg text-accent-blue"></i></span>
+          <span class="sidebar-label flex-1 text-left truncate">Support</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="create-ticket.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Create Ticket</span>
+          </a>
+          <a href="my-tickets.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">My Tickets</span>
+          </a>
+          <a href="knowledge-base.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Knowledge Base</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Announcements -->
+      <div class="sidebar-menu-item" data-menu="announcements">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap"><i class="ph-bold ph-megaphone text-lg text-warn"></i></span>
+          <span class="sidebar-label flex-1 text-left truncate">Announcements</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="platform-updates.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Platform Updates</span>
+          </a>
+          <a href="maintenance-notices.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Maintenance Notices</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── ADMIN / FIRM (stronger separation) ────────────────── -->
+    <div class="sidebar-group border-t border-border mt-4 pt-4" data-group="admin" data-admin-only="true">
+      <p class="sidebar-section-label px-3 mb-3 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted/50">
+        <span class="inline-flex items-center gap-1.5">
+          Admin / Firm
+          <span class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wide bg-neon-purple/15 text-neon-purple">
+            Admin
+          </span>
+        </span>
+      </p>
+
+      <div class="sidebar-menu-item" data-menu="prop-firm-management">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap"><i class="ph-bold ph-buildings text-lg text-neon-purple"></i></span>
+          <span class="sidebar-label flex-1 text-left truncate">Prop Firm Management</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="traders.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Traders</span>
+          </a>
+          <a href="challenges-setup.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Challenges Setup</span>
+          </a>
+          <a href="rules-engine.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Rules Engine</span>
+          </a>
+          <a href="profit-split.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Profit Split Settings</span>
+          </a>
+          <a href="payout-approvals.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Payout Approvals</span>
+          </a>
+          <a href="integrations.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Integrations</span>
+          </a>
+          <a href="audit-logs.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Audit Logs</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── SETTINGS ──────────────────────────────────────────── -->
+    <div class="sidebar-group" data-group="settings">
+      <p class="sidebar-section-label px-3 mb-3 mt-6 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted/50">
+        Settings
+      </p>
+
+      <div class="sidebar-menu-item" data-menu="settings">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap"><i class="ph-bold ph-gear text-lg text-muted"></i></span>
+          <span class="sidebar-label flex-1 text-left truncate">Settings</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="profile.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Profile</span>
+          </a>
+          <a href="security.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Security</span>
+          </a>
+          <a href="notifications-settings.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Notifications</span>
+          </a>
+          <a href="appearance.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Appearance</span>
+          </a>
+          <a href="language.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Language</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Sidebar Footer ─────────────────────────────────────── -->
+  <div class="shrink-0 border-t border-border px-3 py-3 space-y-2.5">
+    <!-- Account status indicator -->
+    <div class="sidebar-label flex items-center gap-2 px-2">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide status-badge-active">
+        <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+        Active
+      </span>
+      <span class="text-xs text-muted truncate">$50K Challenge</span>
+    </div>
+
+    <!-- User panel with hover -->
+    <div class="sidebar-user-panel flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer">
+      <div class="w-9 h-9 rounded-full flex items-center justify-center shrink-0">
+        <img src="assets/images/author1.jpg" alt="Author" class="w-full h-full rounded-full">
+      </div>
+      <div class="sidebar-label flex-1 min-w-0">
+        <p class="text-sm font-medium text-heading truncate">John Doe</p>
+        <p class="text-[11px] text-muted truncate">Funded Trader</p>
+      </div>
+      <button class="sidebar-label w-8 h-8 rounded-lg flex items-center justify-center text-muted hover:text-negative hover:bg-subtle transition-colors duration-200" aria-label="Logout">
+        <i class="ph-bold ph-sign-out text-base"></i>
+      </button>
+    </div>
+  </div>
+</aside>
+
+<!-- ── Mobile sidebar overlay ─────────────────────────────────── -->
+<div id="sidebar-overlay" class="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden" aria-hidden="true"></div>
+
+
+      <!-- ==================================================================
+         TOP BAR
+         ================================================================== -->
+      <header id="topbar" class="fixed top-0 right-0 z-20 h-16 bg-card/80 backdrop-blur-xl border-b border-border/50 transition-all duration-300 topbar-glass left-0 lg:left-[260px]">
+        <div class="flex items-center justify-between h-full px-4 lg:px-6">
+          <!-- ── Left: Toggle + Breadcrumb + Market Status ──────────── -->
+          <div class="flex items-center gap-3">
+            <!-- Mobile sidebar toggle -->
+            <button id="mobile-sidebar-toggle" class="lg:hidden flex items-center justify-center w-9 h-9 rounded-xl text-muted hover:text-heading hover:bg-subtle/80 transition-colors duration-200" aria-label="Open sidebar menu">
+              <i class="ph-bold ph-list text-xl"></i>
+            </button>
+
+            <!-- Breadcrumb -->
+            <nav aria-label="Breadcrumb" class="hidden sm:flex items-center gap-1.5 text-sm">
+              <a href="index.html" class="text-muted hover:text-heading transition-colors duration-200">Trading</a>
+              <span class="text-muted/60">/</span>
+              <span class="text-heading font-medium">Instruments</span>
+            </nav>
+
+            <!-- Market status badge -->
+            <div id="market-status-badge" class="hidden md:flex items-center gap-2 ml-3 px-3 py-1.5 rounded-full bg-accent/10 border border-accent/20">
+              <span id="market-status-dot" class="w-2 h-2 rounded-full bg-accent market-dot-pulse"></span>
+              <span id="market-status-text" class="text-xs font-medium text-accent">Market Open</span>
+              <span id="market-session-label" class="text-xs text-muted hidden lg:inline">·</span>
+            </div>
+          </div>
+
+                    <div class="hidden xxl:flex flex-1 max-w-md mx-5">
+            <div class="relative w-full group">
+              <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-muted/70 text-base group-focus-within:text-accent transition-colors duration-200"></i>
+              <input id="topbar-search" type="text" placeholder="Search symbol, trader, ticket..." class="w-full h-10 pl-10 pr-16 rounded-xl bg-subtle/50 border border-border/50 text-sm text-text placeholder:text-muted/50 focus:outline-none focus:border-accent/40 focus:bg-subtle focus:ring-2 focus:ring-accent/10 transition-all duration-200" aria-label="Global search" role="searchbox" autocomplete="off">
+              <!-- Clear button (shown only when input has value) -->
+              <button id="search-clear-btn" class="absolute right-3.5 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-lg bg-muted/15 text-muted hover:bg-muted/30 hover:text-heading flex items-center justify-center cursor-pointer transition-colors duration-150 hidden" aria-label="Clear search">
+                <i class="ph-bold ph-x text-xs"></i>
+              </button>
+              <kbd class="absolute right-3.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-medium text-muted/50 bg-app-bg/60 rounded-md border border-border/50 hidden lg:inline" id="search-kbd">
+                /
+              </kbd>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 lg:gap-3">
+  <!-- ── 1. Notifications ─────────────────────────────────── -->
+  <div class="relative" id="notifications-wrapper">
+    <button id="notifications-btn" class="relative flex items-center justify-center w-10 h-10 rounded-xl bg-subtle border border-border text-muted hover:bg-card hover:text-heading hover:border-accent/30 transition-all duration-200" aria-label="Notifications" aria-expanded="false" aria-haspopup="true">
+      <i class="ph-bold ph-bell text-lg"></i>
+      <!-- Count badge -->
+      <span id="notifications-badge" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-negative text-white text-[10px] font-bold leading-none flex items-center justify-center ring-2 ring-card transition-opacity duration-200">
+        3
+      </span>
+    </button>
+
+    <!-- Notifications dropdown -->
+    <div id="notifications-dropdown" class="absolute -right-30 sm:right-0 top-full mt-2.5 w-62 sm:w-80 bg-card border border-border rounded-xl shadow-lg shadow-black/10 opacity-0 pointer-events-none scale-95 origin-top-right transition-all duration-200 z-50" role="menu">
+      <!-- Header -->
+      <div class="px-4 py-3 border-b border-border flex items-center justify-between">
+        <h3 class="text-sm font-semibold text-heading">Notifications</h3>
+        <button class="text-xs text-accent hover:text-accent/80 font-medium transition-colors duration-200" role="menuitem" tabindex="-1">
+          Mark all read
+        </button>
+      </div>
+
+      <!-- Notification items -->
+      <div class="p-1.5 max-h-72 overflow-y-auto space-y-0.5">
+        <!-- Trade executed -->
+        <div class="flex items-start gap-3 px-3 py-2.5 rounded-lg hover:bg-subtle transition-colors duration-200 cursor-pointer" role="menuitem" tabindex="-1">
+          <div class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center shrink-0">
+            <i class="ph-bold ph-check-circle text-sm text-accent"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm text-heading font-medium">Trade Executed</p>
+            <p class="text-xs text-muted mt-0.5 truncate">
+              EURUSD Buy 1.5 lots filled at 1.0842
+            </p>
+            <p class="text-[11px] text-muted/50 mt-1">2 min ago</p>
+          </div>
+        </div>
+        <!-- Margin warning -->
+        <div class="flex items-start gap-3 px-3 py-2.5 rounded-lg hover:bg-subtle transition-colors duration-200 cursor-pointer" role="menuitem" tabindex="-1">
+          <div class="w-8 h-8 rounded-lg bg-warn/10 flex items-center justify-center shrink-0">
+            <i class="ph-bold ph-warning text-sm text-warn"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm text-heading font-medium">Margin Warning</p>
+            <p class="text-xs text-muted mt-0.5 truncate">
+              Account margin dropped below 150%
+            </p>
+            <p class="text-[11px] text-muted/50 mt-1">15 min ago</p>
+          </div>
+        </div>
+        <!-- Payout processed -->
+        <div class="flex items-start gap-3 px-3 py-2.5 rounded-lg hover:bg-subtle transition-colors duration-200 cursor-pointer" role="menuitem" tabindex="-1">
+          <div class="w-8 h-8 rounded-lg bg-accent-blue/10 flex items-center justify-center shrink-0">
+            <i class="ph-bold ph-money text-sm text-accent-blue"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm text-heading font-medium">Payout Processed</p>
+            <p class="text-xs text-muted mt-0.5 truncate">
+              $2,450.00 withdrawal completed
+            </p>
+            <p class="text-[11px] text-muted/50 mt-1">1 hour ago</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="px-4 py-2.5 border-t border-border">
+        <button class="w-full text-center text-xs font-medium text-accent hover:text-accent/80 transition-colors duration-200" role="menuitem" tabindex="-1">
+          View all notifications
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 2. Quick Actions ─────────────────────────────────── -->
+  <div class="relative" id="quick-actions-wrapper">
+    <button id="quick-actions-btn" class="flex items-center gap-2 h-10 px-3 sm:px-4 rounded-xl bg-subtle border border-border text-text text-sm font-medium hover:bg-card hover:text-heading hover:border-accent/30 transition-all duration-200" aria-expanded="false" aria-haspopup="true">
+      <i class="ph-bold ph-lightning text-base text-accent"></i>
+      <span class="hidden 3xl:block!">Quick Actions</span>
+      <i class="ph-bold ph-caret-down text-xs text-muted hidden sm:block"></i>
+    </button>
+
+    <!-- Quick actions dropdown -->
+    <div id="quick-actions-dropdown" class="absolute right-0 top-full mt-2.5 w-48 sm:w-56 bg-card border border-border rounded-xl shadow-lg shadow-black/10 p-2 opacity-0 pointer-events-none scale-95 origin-top-right transition-all duration-200 z-50" role="menu">
+      <a href="trade-history.html" class="flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200" role="menuitem" tabindex="-1">
+        <div class="w-8 h-8 rounded-lg bg-accent-blue/10 flex items-center justify-center shrink-0">
+          <i class="ph-bold ph-upload-simple text-sm text-accent-blue"></i>
+        </div>
+        Import Trades
+      </a>
+      <a href="request-payout.html" class="flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200" role="menuitem" tabindex="-1">
+        <div class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center shrink-0">
+          <i class="ph-bold ph-money text-sm text-accent"></i>
+        </div>
+        Request Payout
+      </a>
+      <a href="available-challenges.html" class="flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200" role="menuitem" tabindex="-1">
+        <div class="w-8 h-8 rounded-lg bg-neon-purple/10 flex items-center justify-center shrink-0">
+          <i class="ph-bold ph-flag-banner text-sm text-neon-purple"></i>
+        </div>
+        New Challenge
+      </a>
+      <a href="create-ticket.html" class="flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200" role="menuitem" tabindex="-1">
+        <div class="w-8 h-8 rounded-lg bg-warn/10 flex items-center justify-center shrink-0">
+          <i class="ph-bold ph-ticket text-sm text-warn"></i>
+        </div>
+        Open Ticket
+      </a>
+    </div>
+  </div>
+
+  <!-- ── 3. Settings ──────────────────────────────────────── -->
+  <div class="relative" id="settings-wrapper">
+    <button id="settings-btn" class="flex items-center justify-center w-10 h-10 rounded-xl bg-subtle border border-border text-muted hover:bg-card hover:text-heading hover:border-accent/30 transition-all duration-200" aria-label="Settings" aria-expanded="false" aria-haspopup="true">
+      <i class="ph-bold ph-gear text-lg"></i>
+    </button>
+
+    <!-- Settings dropdown -->
+    <div id="settings-dropdown" class="absolute right-0 top-full mt-2.5 w-52 bg-card border border-border rounded-xl shadow-lg shadow-black/10 p-2 opacity-0 pointer-events-none scale-95 origin-top-right transition-all duration-200 z-50" role="menu">
+      <a href="appearance.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200" role="menuitem" tabindex="-1">
+        <i class="ph-bold ph-palette text-base text-neon-purple"></i>
+        Appearance
+      </a>
+      <a href="notifications-settings.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200" role="menuitem" tabindex="-1">
+        <i class="ph-bold ph-bell-ringing text-base text-accent-blue"></i>
+        Notifications
+      </a>
+      <a href="security.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200" role="menuitem" tabindex="-1">
+        <i class="ph-bold ph-shield-check text-base text-accent"></i>
+        Security
+      </a>
+      <a href="language.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200" role="menuitem" tabindex="-1">
+        <i class="ph-bold ph-translate text-base text-warn"></i>
+        Language
+      </a>
+      <!-- Theme toggle row — matches menu item pattern -->
+      <button id="theme-toggle" class="flex items-center justify-between w-full px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[-2px]" role="menuitem" tabindex="-1" aria-label="Toggle dark mode">
+        <!-- Left: icon + label (same gap/size as other items) -->
+        <span class="flex items-center gap-3 pointer-events-none">
+          <i class="ph-bold ph-moon-stars text-base text-muted"></i>
+          <span>Dark Mode</span>
+        </span>
+        <!-- Right: toggle switch -->
+        <span class="relative w-11 h-6 rounded-full bg-border border border-border transition-colors duration-200 shrink-0 pointer-events-none" id="theme-toggle-track">
+          <span class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-heading shadow-sm transition-transform duration-200" id="theme-toggle-knob"></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ── Divider ──────────────────────────────────────────── -->
+  <div class="hidden sm:block w-px h-6 bg-border"></div>
+
+  <!-- ── 4. User Profile ──────────────────────────────────── -->
+  <div class="relative" id="user-menu-wrapper">
+    <button id="user-menu-btn" class="flex items-center gap-2.5 h-10 pl-1 pr-1 sm:pr-3 rounded-full transition-all duration-200 cursor-pointer" aria-expanded="false" aria-haspopup="true">
+      <!-- Avatar -->
+      <span class="w-9 h-9 rounded-full bg-accent/15 flex items-center justify-center text-accent text-xs font-bold ring-2 ring-card">
+        <img src="assets/images/author1.jpg" alt="Author" class="w-full h-full rounded-full">
+      </span>
+      <!-- Name (hidden on mobile) -->
+      <span class="hidden xxl:block text-sm font-medium text-heading">John Doe</span>
+      <i class="ph-bold ph-caret-down text-xs text-muted hidden sm:block"></i>
+    </button>
+
+    <!-- User dropdown -->
+    <div id="user-menu-dropdown" class="absolute right-0 top-full mt-2.5 w-56 bg-card border border-border rounded-xl shadow-lg shadow-black/10 opacity-0 pointer-events-none scale-95 origin-top-right transition-all duration-200 z-50" role="menu">
+      <!-- User info header -->
+      <div class="px-4 py-3.5 border-b border-border">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0">
+            <img src="assets/images/author1.jpg" alt="Author" class="w-full h-full rounded-full">
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-semibold text-heading truncate">John Doe</p>
+            <p class="text-xs text-muted truncate">john@propvault.io</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menu items -->
+      <div class="p-1.5">
+        <a href="profile.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200" role="menuitem" tabindex="-1">
+          <i class="ph-bold ph-user-circle text-base text-muted"></i>
+          My Profile
+        </a>
+        <a href="appearance.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200" role="menuitem" tabindex="-1">
+          <i class="ph-bold ph-gear text-base text-muted"></i>
+          Settings
+        </a>
+        <a href="payment-methods.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200" role="menuitem" tabindex="-1">
+          <i class="ph-bold ph-credit-card text-base text-muted"></i>
+          Billing
+        </a>
+      </div>
+
+      <!-- Divider + Logout -->
+      <div class="p-1.5 border-t border-border">
+        <button class="flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm text-negative hover:bg-negative/10 transition-colors duration-200" role="menuitem" tabindex="-1">
+          <i class="ph-bold ph-sign-out text-base"></i>
+          Logout
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+        </div>
+      </header>
+
+      <!-- ==================================================================
+         MAIN CONTENT AREA
+         ================================================================== -->
+      <main id="main-content" class="pt-16 pb-20 lg:pb-0 min-h-dvh transition-all duration-300 lg:ml-[260px]">
+        <div class="p-4 lg:p-6 space-y-6">
+          <!-- ══════════════════════════════════════════════════════════
+             PAGE HEADER
+             ══════════════════════════════════════════════════════════ -->
+          <div class="flex flex-wrap sm:items-center sm:justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-bold text-heading">Instruments</h2>
+              <p class="text-sm text-muted mt-0.5">
+                Browse tradable symbols and market data
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="flex items-center p-0.5 rounded-lg bg-subtle border border-border" data-toggle-group="ins-asset">
+                <button class="toggle-btn px-3 py-1.5 rounded-md text-xs cursor-pointer text-muted border border-transparent data-[active]:bg-card data-[active]:text-heading data-[active]:font-medium data-[active]:border-border transition-colors duration-200" data-active="">
+                  All
+                </button>
+                <button class="toggle-btn px-3 py-1.5 rounded-md text-xs cursor-pointer text-muted border border-transparent data-[active]:bg-card data-[active]:text-heading data-[active]:font-medium data-[active]:border-border transition-colors duration-200">
+                  Forex
+                </button>
+                <button class="toggle-btn px-3 py-1.5 rounded-md text-xs cursor-pointer text-muted border border-transparent data-[active]:bg-card data-[active]:text-heading data-[active]:font-medium data-[active]:border-border transition-colors duration-200">
+                  Crypto
+                </button>
+                <button class="toggle-btn px-3 py-1.5 rounded-md text-xs cursor-pointer text-muted border border-transparent data-[active]:bg-card data-[active]:text-heading data-[active]:font-medium data-[active]:border-border transition-colors duration-200">
+                  Indices
+                </button>
+              </div>
+              <button class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-subtle border border-border text-sm text-text hover:bg-card hover:text-heading hover:border-accent/30 transition-all duration-200">
+                <i class="ph-bold ph-star text-base text-warn"></i>
+                <span class="hidden sm:inline">Watchlist</span>
+                <span class="hidden sm:inline-flex items-center justify-center w-5 h-5 rounded-full bg-warn/10 text-[10px] font-bold text-warn">6</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ══════════════════════════════════════════════════════════
+             ROW 1: Market Summary (8) + Watchlist (4) — Asymmetric
+             ══════════════════════════════════════════════════════════ -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+            <!-- Market Summary (8 cols) -->
+            <div class="group xl:col-span-8 rounded-lg bg-card border border-border p-5 flex flex-col hover:border-accent-blue/20 transition-all duration-200">
+              <div class="flex flex-wrap gap-2 items-start justify-between mb-5 shrink-0">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-accent-blue/10 flex items-center justify-center group-hover:bg-accent-blue/15 transition-colors duration-200">
+                    <i class="ph-bold ph-globe-hemisphere-west text-lg text-accent-blue"></i>
+                  </div>
+                  <div>
+                    <h2 class="text-base font-semibold text-heading">
+                      Market Summary
+                    </h2>
+                    <p class="text-xs text-muted">128 tradable instruments</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide bg-accent/10 text-accent border border-accent/20">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+                  Markets Open
+                </span>
+              </div>
+              <!-- Stats grid -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-3 shrink-0">
+                <div class="rounded-lg bg-subtle border border-border p-3 hover:border-accent-blue/20 transition-colors duration-200">
+                  <div class="flex items-center gap-2 mb-1.5">
+                    <div class="w-6 h-6 rounded-lg bg-accent-blue/10 flex items-center justify-center">
+                      <i class="ph-bold ph-currency-dollar text-[10px] text-accent-blue"></i>
+                    </div>
+                    <p class="text-[10px] text-muted">Forex</p>
+                  </div>
+                  <p class="text-base font-bold text-heading">56</p>
+                </div>
+                <div class="rounded-lg bg-subtle border border-border p-3 hover:border-neon-purple/20 transition-colors duration-200">
+                  <div class="flex items-center gap-2 mb-1.5">
+                    <div class="w-6 h-6 rounded-lg bg-neon-purple/10 flex items-center justify-center">
+                      <i class="ph-bold ph-currency-btc text-[10px] text-neon-purple"></i>
+                    </div>
+                    <p class="text-[10px] text-muted">Crypto</p>
+                  </div>
+                  <p class="text-base font-bold text-heading">32</p>
+                </div>
+                <div class="rounded-lg bg-subtle border border-border p-3 hover:border-warn/20 transition-colors duration-200">
+                  <div class="flex items-center gap-2 mb-1.5">
+                    <div class="w-6 h-6 rounded-lg bg-warn/10 flex items-center justify-center">
+                      <i class="ph-bold ph-chart-line-up text-[10px] text-warn"></i>
+                    </div>
+                    <p class="text-[10px] text-muted">Indices</p>
+                  </div>
+                  <p class="text-base font-bold text-heading">24</p>
+                </div>
+                <div class="rounded-lg bg-subtle border border-border p-3 hover:border-accent/20 transition-colors duration-200">
+                  <div class="flex items-center gap-2 mb-1.5">
+                    <div class="w-6 h-6 rounded-lg bg-accent/10 flex items-center justify-center">
+                      <i class="ph-bold ph-diamond text-[10px] text-accent"></i>
+                    </div>
+                    <p class="text-[10px] text-muted">Commodities</p>
+                  </div>
+                  <p class="text-base font-bold text-heading">16</p>
+                </div>
+              </div>
+              <!-- Market health bar -->
+              <div class="rounded-lg bg-subtle/40 border border-border/50 p-3 flex-1 flex flex-col justify-center">
+                <div class="flex items-center h-2 rounded-full overflow-hidden mb-2">
+                  <div class="h-full bg-accent-blue/30 w-[44%]"></div>
+                  <div class="h-full bg-neon-purple/30 w-[25%]"></div>
+                  <div class="h-full bg-warn/30 w-[19%]"></div>
+                  <div class="h-full bg-accent/30 w-[12%]"></div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-sm bg-accent-blue/30"></span><span class="text-[10px] text-muted">Forex 44%</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-sm bg-neon-purple/30"></span><span class="text-[10px] text-muted">Crypto 25%</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-sm bg-warn/30"></span><span class="text-[10px] text-muted">Indices 19%</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-sm bg-accent/30"></span><span class="text-[10px] text-muted">Comm. 12%</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-3 items-center justify-between mt-3 pt-3 border-t border-border shrink-0">
+                <div class="flex flex-wrap items-center gap-4">
+                  <div class="flex items-center gap-1.5">
+                    <i class="ph ph-trend-up text-xs text-accent"></i><span class="text-xs text-muted">72 rising</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <i class="ph ph-trend-down text-xs text-negative"></i><span class="text-xs text-muted">48 falling</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <i class="ph ph-minus text-xs text-muted"></i><span class="text-xs text-muted">8 flat</span>
+                  </div>
+                </div>
+                <span class="text-xs text-accent-blue font-medium">London + NY overlap</span>
+              </div>
+            </div>
+
+            <!-- Watchlist (4 cols) -->
+            <div class="group xl:col-span-4 rounded-lg bg-card border border-border p-5 flex flex-col hover:border-warn/20 transition-all duration-200">
+              <div class="flex items-start justify-between mb-5 shrink-0">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-warn/10 flex items-center justify-center group-hover:bg-warn/15 transition-colors duration-200">
+                    <i class="ph-bold ph-star text-lg text-warn"></i>
+                  </div>
+                  <div>
+                    <h2 class="text-base font-semibold text-heading">
+                      Watchlist
+                    </h2>
+                    <p class="text-xs text-muted">6 instruments</p>
+                  </div>
+                </div>
+              </div>
+              <div class="rounded-lg bg-subtle/40 border border-border/50 divide-y divide-border/50 flex-1 min-h-0">
+                <div class="flex items-center justify-between p-3 hover:bg-card/60 transition-colors duration-150">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-subtle flex items-center justify-center">
+                      <span class="text-[10px] font-bold text-heading">EU</span>
+                    </div>
+                    <div>
+                      <p class="text-xs font-medium text-heading">EURUSD</p>
+                      <p class="text-[10px] text-muted">Forex</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-xs font-semibold text-accent">+0.42%</p>
+                    <p class="text-[10px] text-muted">1.0842</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between p-3 hover:bg-card/60 transition-colors duration-150">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-subtle flex items-center justify-center">
+                      <span class="text-[10px] font-bold text-heading">XU</span>
+                    </div>
+                    <div>
+                      <p class="text-xs font-medium text-heading">XAUUSD</p>
+                      <p class="text-[10px] text-muted">Commodity</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-xs font-semibold text-accent">+1.24%</p>
+                    <p class="text-[10px] text-muted">2,328.80</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between p-3 hover:bg-card/60 transition-colors duration-150">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-subtle flex items-center justify-center">
+                      <span class="text-[10px] font-bold text-heading">BT</span>
+                    </div>
+                    <div>
+                      <p class="text-xs font-medium text-heading">BTCUSD</p>
+                      <p class="text-[10px] text-muted">Crypto</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-xs font-semibold text-negative">-2.18%</p>
+                    <p class="text-[10px] text-muted">84,420</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between p-3 hover:bg-card/60 transition-colors duration-150">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-subtle flex items-center justify-center">
+                      <span class="text-[10px] font-bold text-heading">GJ</span>
+                    </div>
+                    <div>
+                      <p class="text-xs font-medium text-heading">GBPJPY</p>
+                      <p class="text-[10px] text-muted">Forex</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-xs font-semibold text-accent">+0.68%</p>
+                    <p class="text-[10px] text-muted">191.620</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between p-3 hover:bg-card/60 transition-colors duration-150">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-subtle flex items-center justify-center">
+                      <span class="text-[10px] font-bold text-heading">SP</span>
+                    </div>
+                    <div>
+                      <p class="text-xs font-medium text-heading">US500</p>
+                      <p class="text-[10px] text-muted">Index</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-xs font-semibold text-accent">+0.31%</p>
+                    <p class="text-[10px] text-muted">5,248.50</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between p-3 hover:bg-card/60 transition-colors duration-150">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-subtle flex items-center justify-center">
+                      <span class="text-[10px] font-bold text-heading">ET</span>
+                    </div>
+                    <div>
+                      <p class="text-xs font-medium text-heading">ETHUSD</p>
+                      <p class="text-[10px] text-muted">Crypto</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-xs font-semibold text-negative">-1.45%</p>
+                    <p class="text-[10px] text-muted">1,842.20</p>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between mt-3 pt-3 border-t border-border shrink-0">
+                <div class="flex items-center gap-1.5">
+                  <i class="ph ph-star text-xs text-warn"></i><span class="text-xs text-muted">6 symbols</span>
+                </div>
+                <span class="text-xs text-warn font-medium">4 rising</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ══════════════════════════════════════════════════════════
+             ROW 2: Instruments Table (7) + Top Movers (5) — Asymmetric
+             ══════════════════════════════════════════════════════════ -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+            <!-- Instruments Table (7 cols) -->
+            <div class="group xl:col-span-7 rounded-lg bg-card border border-border p-5 flex flex-col hover:border-accent-blue/20 transition-all duration-200">
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-5 shrink-0">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-accent-blue/10 flex items-center justify-center group-hover:bg-accent-blue/15 transition-colors duration-200">
+                    <i class="ph-bold ph-list-dashes text-lg text-accent-blue"></i>
+                  </div>
+                  <div>
+                    <h2 class="text-base font-semibold text-heading">
+                      All Instruments
+                    </h2>
+                    <p class="text-xs text-muted">128 available</p>
+                  </div>
+                </div>
+                <div class="relative">
+                  <i class="ph ph-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-muted/70 text-xs"></i>
+                  <input type="text" placeholder="Search symbol..." class="h-8 w-40 pl-8 pr-3 rounded-lg bg-subtle border border-border text-xs text-text placeholder:text-muted/50 focus:outline-none focus:border-accent/40 focus:ring-2 focus:ring-accent/10 focus:w-48 transition-all duration-200">
+                </div>
+              </div>
+              <div class="rounded-lg bg-subtle/40 border border-border/50 overflow-hidden flex-1 min-h-0">
+                <div class="overflow-x-auto h-full">
+                  <table class="w-full text-sm">
+                    <thead class="bg-subtle/40 sticky top-0">
+                      <tr class="border-b border-border/50">
+                        <th class="text-left text-[10px] text-muted font-medium uppercase tracking-wide px-4 py-2.5">
+                          Symbol
+                        </th>
+                        <th class="text-left text-[10px] text-muted font-medium uppercase tracking-wide px-3 py-2.5 hidden sm:table-cell">
+                          Type
+                        </th>
+                        <th class="text-right text-[10px] text-muted font-medium uppercase tracking-wide px-3 py-2.5">
+                          Spread
+                        </th>
+                        <th class="text-right text-[10px] text-muted font-medium uppercase tracking-wide px-3 py-2.5 hidden md:table-cell">
+                          Leverage
+                        </th>
+                        <th class="text-center text-[10px] text-muted font-medium uppercase tracking-wide px-3 py-2.5">
+                          Status
+                        </th>
+                        <th class="text-right text-[10px] text-muted font-medium uppercase tracking-wide px-4 py-2.5">
+                          Action
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-border/30">
+                      <tr class="hover:bg-card/60 transition-colors duration-150">
+                        <td class="px-4 py-2.5">
+                          <div class="flex items-center gap-2.5">
+                            <div class="w-7 h-7 rounded-lg bg-subtle flex items-center justify-center">
+                              <span class="text-[10px] font-bold text-heading">EU</span>
+                            </div>
+                            <span class="text-xs font-medium text-heading">EURUSD</span>
+                          </div>
+                        </td>
+                        <td class="px-3 py-2.5 text-xs text-muted hidden sm:table-cell">
+                          Forex
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-text">
+                          1.2
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-muted hidden md:table-cell">
+                          1:500
+                        </td>
+                        <td class="px-3 py-2.5 text-center">
+                          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-semibold bg-accent/8 text-accent"><span class="w-1 h-1 rounded-full bg-accent"></span>Open</span>
+                        </td>
+                        <td class="px-4 py-2.5 text-right">
+                          <button class="px-2.5 py-1 rounded-lg bg-subtle border border-border text-[10px] font-medium text-muted hover:text-heading hover:bg-card transition-colors duration-200">
+                            Trade
+                          </button>
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-card/60 transition-colors duration-150">
+                        <td class="px-4 py-2.5">
+                          <div class="flex items-center gap-2.5">
+                            <div class="w-7 h-7 rounded-lg bg-subtle flex items-center justify-center">
+                              <span class="text-[10px] font-bold text-heading">GJ</span>
+                            </div>
+                            <span class="text-xs font-medium text-heading">GBPJPY</span>
+                          </div>
+                        </td>
+                        <td class="px-3 py-2.5 text-xs text-muted hidden sm:table-cell">
+                          Forex
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-text">
+                          2.4
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-muted hidden md:table-cell">
+                          1:500
+                        </td>
+                        <td class="px-3 py-2.5 text-center">
+                          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-semibold bg-accent/8 text-accent"><span class="w-1 h-1 rounded-full bg-accent"></span>Open</span>
+                        </td>
+                        <td class="px-4 py-2.5 text-right">
+                          <button class="px-2.5 py-1 rounded-lg bg-subtle border border-border text-[10px] font-medium text-muted hover:text-heading hover:bg-card transition-colors duration-200">
+                            Trade
+                          </button>
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-card/60 transition-colors duration-150">
+                        <td class="px-4 py-2.5">
+                          <div class="flex items-center gap-2.5">
+                            <div class="w-7 h-7 rounded-lg bg-subtle flex items-center justify-center">
+                              <span class="text-[10px] font-bold text-heading">XU</span>
+                            </div>
+                            <span class="text-xs font-medium text-heading">XAUUSD</span>
+                          </div>
+                        </td>
+                        <td class="px-3 py-2.5 text-xs text-muted hidden sm:table-cell">
+                          Commodity
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-text">
+                          3.5
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-muted hidden md:table-cell">
+                          1:200
+                        </td>
+                        <td class="px-3 py-2.5 text-center">
+                          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-semibold bg-accent/8 text-accent"><span class="w-1 h-1 rounded-full bg-accent"></span>Open</span>
+                        </td>
+                        <td class="px-4 py-2.5 text-right">
+                          <button class="px-2.5 py-1 rounded-lg bg-subtle border border-border text-[10px] font-medium text-muted hover:text-heading hover:bg-card transition-colors duration-200">
+                            Trade
+                          </button>
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-card/60 transition-colors duration-150">
+                        <td class="px-4 py-2.5">
+                          <div class="flex items-center gap-2.5">
+                            <div class="w-7 h-7 rounded-lg bg-subtle flex items-center justify-center">
+                              <span class="text-[10px] font-bold text-heading">BT</span>
+                            </div>
+                            <span class="text-xs font-medium text-heading">BTCUSD</span>
+                          </div>
+                        </td>
+                        <td class="px-3 py-2.5 text-xs text-muted hidden sm:table-cell">
+                          Crypto
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-text">
+                          28.0
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-muted hidden md:table-cell">
+                          1:20
+                        </td>
+                        <td class="px-3 py-2.5 text-center">
+                          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-semibold bg-accent/8 text-accent"><span class="w-1 h-1 rounded-full bg-accent"></span>Open</span>
+                        </td>
+                        <td class="px-4 py-2.5 text-right">
+                          <button class="px-2.5 py-1 rounded-lg bg-subtle border border-border text-[10px] font-medium text-muted hover:text-heading hover:bg-card transition-colors duration-200">
+                            Trade
+                          </button>
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-card/60 transition-colors duration-150">
+                        <td class="px-4 py-2.5">
+                          <div class="flex items-center gap-2.5">
+                            <div class="w-7 h-7 rounded-lg bg-subtle flex items-center justify-center">
+                              <span class="text-[10px] font-bold text-heading">SP</span>
+                            </div>
+                            <span class="text-xs font-medium text-heading">US500</span>
+                          </div>
+                        </td>
+                        <td class="px-3 py-2.5 text-xs text-muted hidden sm:table-cell">
+                          Index
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-text">
+                          0.8
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-muted hidden md:table-cell">
+                          1:100
+                        </td>
+                        <td class="px-3 py-2.5 text-center">
+                          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-semibold bg-accent/8 text-accent"><span class="w-1 h-1 rounded-full bg-accent"></span>Open</span>
+                        </td>
+                        <td class="px-4 py-2.5 text-right">
+                          <button class="px-2.5 py-1 rounded-lg bg-subtle border border-border text-[10px] font-medium text-muted hover:text-heading hover:bg-card transition-colors duration-200">
+                            Trade
+                          </button>
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-card/60 transition-colors duration-150">
+                        <td class="px-4 py-2.5">
+                          <div class="flex items-center gap-2.5">
+                            <div class="w-7 h-7 rounded-lg bg-subtle flex items-center justify-center">
+                              <span class="text-[10px] font-bold text-heading">UJ</span>
+                            </div>
+                            <span class="text-xs font-medium text-heading">USDJPY</span>
+                          </div>
+                        </td>
+                        <td class="px-3 py-2.5 text-xs text-muted hidden sm:table-cell">
+                          Forex
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-text">
+                          1.4
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-muted hidden md:table-cell">
+                          1:500
+                        </td>
+                        <td class="px-3 py-2.5 text-center">
+                          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-semibold bg-accent/8 text-accent"><span class="w-1 h-1 rounded-full bg-accent"></span>Open</span>
+                        </td>
+                        <td class="px-4 py-2.5 text-right">
+                          <button class="px-2.5 py-1 rounded-lg bg-subtle border border-border text-[10px] font-medium text-muted hover:text-heading hover:bg-card transition-colors duration-200">
+                            Trade
+                          </button>
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-card/60 transition-colors duration-150">
+                        <td class="px-4 py-2.5">
+                          <div class="flex items-center gap-2.5">
+                            <div class="w-7 h-7 rounded-lg bg-subtle flex items-center justify-center">
+                              <span class="text-[10px] font-bold text-heading">ET</span>
+                            </div>
+                            <span class="text-xs font-medium text-heading">ETHUSD</span>
+                          </div>
+                        </td>
+                        <td class="px-3 py-2.5 text-xs text-muted hidden sm:table-cell">
+                          Crypto
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-text">
+                          4.2
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-muted hidden md:table-cell">
+                          1:20
+                        </td>
+                        <td class="px-3 py-2.5 text-center">
+                          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-semibold bg-accent/8 text-accent"><span class="w-1 h-1 rounded-full bg-accent"></span>Open</span>
+                        </td>
+                        <td class="px-4 py-2.5 text-right">
+                          <button class="px-2.5 py-1 rounded-lg bg-subtle border border-border text-[10px] font-medium text-muted hover:text-heading hover:bg-card transition-colors duration-200">
+                            Trade
+                          </button>
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-card/60 transition-colors duration-150">
+                        <td class="px-4 py-2.5">
+                          <div class="flex items-center gap-2.5">
+                            <div class="w-7 h-7 rounded-lg bg-subtle flex items-center justify-center">
+                              <span class="text-[10px] font-bold text-heading">AU</span>
+                            </div>
+                            <span class="text-xs font-medium text-heading">AUDUSD</span>
+                          </div>
+                        </td>
+                        <td class="px-3 py-2.5 text-xs text-muted hidden sm:table-cell">
+                          Forex
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-text">
+                          1.8
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-muted hidden md:table-cell">
+                          1:500
+                        </td>
+                        <td class="px-3 py-2.5 text-center">
+                          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-semibold bg-accent/8 text-accent"><span class="w-1 h-1 rounded-full bg-accent"></span>Open</span>
+                        </td>
+                        <td class="px-4 py-2.5 text-right">
+                          <button class="px-2.5 py-1 rounded-lg bg-subtle border border-border text-[10px] font-medium text-muted hover:text-heading hover:bg-card transition-colors duration-200">
+                            Trade
+                          </button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="flex items-center justify-between mt-3 pt-3 border-t border-border shrink-0">
+                <span class="text-xs text-muted">Showing 8 of 128</span>
+                <a href="#" class="text-xs text-accent hover:text-accent/80 font-medium transition-colors duration-200">View all instruments</a>
+              </div>
+            </div>
+
+            <!-- Top Movers (5 cols) -->
+            <div class="group xl:col-span-5 rounded-lg bg-card border border-border p-5 flex flex-col hover:border-accent/20 transition-all duration-200">
+              <div class="flex items-start justify-between mb-5 shrink-0">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center group-hover:bg-accent/15 transition-colors duration-200">
+                    <i class="ph-bold ph-rocket-launch text-lg text-accent"></i>
+                  </div>
+                  <div>
+                    <h2 class="text-base font-semibold text-heading">
+                      Top Movers
+                    </h2>
+                    <p class="text-xs text-muted">
+                      Biggest price changes today
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <!-- Gainers -->
+              <p class="text-[10px] font-semibold uppercase tracking-wide text-muted/60 mb-2 shrink-0">
+                Gainers
+              </p>
+              <div class="rounded-lg bg-subtle/40 border border-border/50 divide-y divide-border/50 mb-3 shrink-0">
+                <div class="flex items-center justify-between p-2.5 hover:bg-card/60 transition-colors duration-150">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-accent/10 flex items-center justify-center">
+                      <span class="text-[10px] font-bold text-accent">XU</span>
+                    </div>
+                    <div>
+                      <p class="text-xs font-medium text-heading">XAUUSD</p>
+                      <p class="text-[10px] text-muted">Vol: 14.2K</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-xs font-semibold text-accent">+1.24%</p>
+                    <p class="text-[10px] text-muted">+$28.60</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between p-2.5 hover:bg-card/60 transition-colors duration-150">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-accent/10 flex items-center justify-center">
+                      <span class="text-[10px] font-bold text-accent">GJ</span>
+                    </div>
+                    <div>
+                      <p class="text-xs font-medium text-heading">GBPJPY</p>
+                      <p class="text-[10px] text-muted">Vol: 8.4K</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-xs font-semibold text-accent">+0.68%</p>
+                    <p class="text-[10px] text-muted">+130 pips</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between p-2.5 hover:bg-card/60 transition-colors duration-150">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-accent/10 flex items-center justify-center">
+                      <span class="text-[10px] font-bold text-accent">EU</span>
+                    </div>
+                    <div>
+                      <p class="text-xs font-medium text-heading">EURUSD</p>
+                      <p class="text-[10px] text-muted">Vol: 22.1K</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-xs font-semibold text-accent">+0.42%</p>
+                    <p class="text-[10px] text-muted">+45 pips</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between p-2.5 hover:bg-card/60 transition-colors duration-150">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-accent/10 flex items-center justify-center">
+                      <span class="text-[10px] font-bold text-accent">SP</span>
+                    </div>
+                    <div>
+                      <p class="text-xs font-medium text-heading">US500</p>
+                      <p class="text-[10px] text-muted">Vol: 9.8K</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-xs font-semibold text-accent">+0.31%</p>
+                    <p class="text-[10px] text-muted">+16.3 pts</p>
+                  </div>
+                </div>
+              </div>
+              <!-- Losers -->
+              <p class="text-[10px] font-semibold uppercase tracking-wide text-muted/60 mb-2 shrink-0">
+                Losers
+              </p>
+              <div class="rounded-lg bg-subtle/40 border border-border/50 divide-y divide-border/50 flex-1 min-h-0">
+                <div class="flex items-center justify-between p-2.5 hover:bg-card/60 transition-colors duration-150">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-negative/10 flex items-center justify-center">
+                      <span class="text-[10px] font-bold text-negative">BT</span>
+                    </div>
+                    <div>
+                      <p class="text-xs font-medium text-heading">BTCUSD</p>
+                      <p class="text-[10px] text-muted">Vol: 32.8K</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-xs font-semibold text-negative">-2.18%</p>
+                    <p class="text-[10px] text-muted">-$1,880</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between p-2.5 hover:bg-card/60 transition-colors duration-150">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-negative/10 flex items-center justify-center">
+                      <span class="text-[10px] font-bold text-negative">ET</span>
+                    </div>
+                    <div>
+                      <p class="text-xs font-medium text-heading">ETHUSD</p>
+                      <p class="text-[10px] text-muted">Vol: 18.5K</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-xs font-semibold text-negative">-1.45%</p>
+                    <p class="text-[10px] text-muted">-$27.10</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between p-2.5 hover:bg-card/60 transition-colors duration-150">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-negative/10 flex items-center justify-center">
+                      <span class="text-[10px] font-bold text-negative">AU</span>
+                    </div>
+                    <div>
+                      <p class="text-xs font-medium text-heading">AUDUSD</p>
+                      <p class="text-[10px] text-muted">Vol: 6.2K</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-xs font-semibold text-negative">-0.38%</p>
+                    <p class="text-[10px] text-muted">-25 pips</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between p-2.5 hover:bg-card/60 transition-colors duration-150">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-negative/10 flex items-center justify-center">
+                      <span class="text-[10px] font-bold text-negative">NC</span>
+                    </div>
+                    <div>
+                      <p class="text-xs font-medium text-heading">NZDCAD</p>
+                      <p class="text-[10px] text-muted">Vol: 3.1K</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-xs font-semibold text-negative">-0.22%</p>
+                    <p class="text-[10px] text-muted">-14 pips</p>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between mt-3 pt-3 border-t border-border shrink-0">
+                <div class="flex items-center gap-1.5">
+                  <i class="ph ph-trend-up text-xs text-accent"></i><span class="text-xs text-muted">Top: XAUUSD</span>
+                </div>
+                <span class="text-xs text-negative font-medium">Worst: BTCUSD</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ══════════════════════════════════════════════════════════
+             ROW 3: Asset Alloc (4) + Volume (4) + Sessions (4) — Equal
+             ══════════════════════════════════════════════════════════ -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-12 gap-6">
+            <!-- Asset Allocation -->
+            <div class="group xl:col-span-4 rounded-lg bg-card border border-border p-5 flex flex-col hover:border-neon-purple/20 transition-all duration-200">
+              <div class="flex items-start justify-between mb-5 shrink-0">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-neon-purple/10 flex items-center justify-center group-hover:bg-neon-purple/15 transition-colors duration-200">
+                    <i class="ph-bold ph-chart-pie-slice text-lg text-neon-purple"></i>
+                  </div>
+                  <div>
+                    <h2 class="text-sm font-semibold text-heading">
+                      Asset Allocation
+                    </h2>
+                    <p class="text-[10px] text-muted">By category</p>
+                  </div>
+                </div>
+              </div>
+              <div class="space-y-3 flex-1 min-h-0">
+                <div>
+                  <div class="flex items-center justify-between text-xs mb-1.5">
+                    <span class="text-text font-medium">Forex</span><span class="text-muted">56 · 44%</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-border overflow-hidden">
+                    <div class="h-full rounded-full bg-accent-blue/40 w-[44%]"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex items-center justify-between text-xs mb-1.5">
+                    <span class="text-text font-medium">Crypto</span><span class="text-muted">32 · 25%</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-border overflow-hidden">
+                    <div class="h-full rounded-full bg-neon-purple/40 w-[25%]"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex items-center justify-between text-xs mb-1.5">
+                    <span class="text-text font-medium">Indices</span><span class="text-muted">24 · 19%</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-border overflow-hidden">
+                    <div class="h-full rounded-full bg-warn/40 w-[19%]"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex items-center justify-between text-xs mb-1.5">
+                    <span class="text-text font-medium">Commodities</span><span class="text-muted">16 · 12%</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-border overflow-hidden">
+                    <div class="h-full rounded-full bg-accent/40 w-[12%]"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between mt-3 pt-3 border-t border-border shrink-0">
+                <div class="flex items-center gap-1.5">
+                  <i class="ph ph-chart-pie-slice text-xs text-muted"></i><span class="text-xs text-muted">4 categories</span>
+                </div>
+                <span class="text-xs text-neon-purple font-medium">Most: Forex</span>
+              </div>
+            </div>
+
+            <!-- Volume Leaders -->
+            <div class="group xl:col-span-4 rounded-lg bg-card border border-border p-5 flex flex-col hover:border-accent-blue/20 transition-all duration-200">
+              <div class="flex items-start justify-between mb-5 shrink-0">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-accent-blue/10 flex items-center justify-center group-hover:bg-accent-blue/15 transition-colors duration-200">
+                    <i class="ph-bold ph-chart-bar text-lg text-accent-blue"></i>
+                  </div>
+                  <div>
+                    <h2 class="text-sm font-semibold text-heading">
+                      Volume Leaders
+                    </h2>
+                    <p class="text-[10px] text-muted">Most traded today</p>
+                  </div>
+                </div>
+              </div>
+              <div class="rounded-lg bg-subtle/40 border border-border/50 divide-y divide-border/50 flex-1 min-h-0">
+                <div class="flex items-center justify-between p-2.5">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-6 h-6 rounded bg-subtle flex items-center justify-center">
+                      <span class="text-[9px] font-bold text-heading">BT</span>
+                    </div>
+                    <span class="text-xs font-medium text-heading">BTCUSD</span>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-xs font-semibold text-heading">32.8K</p>
+                    <p class="text-[10px] text-muted">Spr: 28.0</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between p-2.5">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-6 h-6 rounded bg-subtle flex items-center justify-center">
+                      <span class="text-[9px] font-bold text-heading">EU</span>
+                    </div>
+                    <span class="text-xs font-medium text-heading">EURUSD</span>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-xs font-semibold text-heading">22.1K</p>
+                    <p class="text-[10px] text-muted">Spr: 1.2</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between p-2.5">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-6 h-6 rounded bg-subtle flex items-center justify-center">
+                      <span class="text-[9px] font-bold text-heading">ET</span>
+                    </div>
+                    <span class="text-xs font-medium text-heading">ETHUSD</span>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-xs font-semibold text-heading">18.5K</p>
+                    <p class="text-[10px] text-muted">Spr: 4.2</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between p-2.5">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-6 h-6 rounded bg-subtle flex items-center justify-center">
+                      <span class="text-[9px] font-bold text-heading">XU</span>
+                    </div>
+                    <span class="text-xs font-medium text-heading">XAUUSD</span>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-xs font-semibold text-heading">14.2K</p>
+                    <p class="text-[10px] text-muted">Spr: 3.5</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between p-2.5">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-6 h-6 rounded bg-subtle flex items-center justify-center">
+                      <span class="text-[9px] font-bold text-heading">GJ</span>
+                    </div>
+                    <span class="text-xs font-medium text-heading">GBPJPY</span>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-xs font-semibold text-heading">8.4K</p>
+                    <p class="text-[10px] text-muted">Spr: 2.4</p>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between mt-3 pt-3 border-t border-border shrink-0">
+                <div class="flex items-center gap-1.5">
+                  <i class="ph ph-chart-bar text-xs text-muted"></i><span class="text-xs text-muted">Top 5 by volume</span>
+                </div>
+                <span class="text-xs text-accent-blue font-medium">#1 BTCUSD</span>
+              </div>
+            </div>
+
+            <!-- Market Sessions -->
+            <div class="group xl:col-span-4 sm:col-span-2 rounded-lg bg-card border border-border p-5 flex flex-col hover:border-warn/20 transition-all duration-200">
+              <div class="flex items-start justify-between mb-5 shrink-0">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-warn/10 flex items-center justify-center group-hover:bg-warn/15 transition-colors duration-200">
+                    <i class="ph-bold ph-clock text-lg text-warn"></i>
+                  </div>
+                  <div>
+                    <h2 class="text-sm font-semibold text-heading">
+                      Market Sessions
+                    </h2>
+                    <p class="text-[10px] text-muted">Global trading hours</p>
+                  </div>
+                </div>
+              </div>
+              <div class="rounded-lg bg-subtle/40 border border-border/50 divide-y divide-border/50 flex-1 min-h-0">
+                <div class="flex items-center justify-between p-3">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-accent/10 flex items-center justify-center">
+                      <i class="ph-bold ph-buildings text-xs text-accent"></i>
+                    </div>
+                    <div>
+                      <p class="text-xs font-medium text-heading">London</p>
+                      <p class="text-[10px] text-muted">08:00 – 16:00</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-accent/10 text-accent">Active</span>
+                </div>
+                <div class="flex items-center justify-between p-3">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-accent-blue/10 flex items-center justify-center">
+                      <i class="ph-bold ph-buildings text-xs text-accent-blue"></i>
+                    </div>
+                    <div>
+                      <p class="text-xs font-medium text-heading">New York</p>
+                      <p class="text-[10px] text-muted">13:00 – 21:00</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-accent-blue/10 text-accent-blue">Active</span>
+                </div>
+                <div class="flex items-center justify-between p-3">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-neon-purple/10 flex items-center justify-center">
+                      <i class="ph-bold ph-buildings text-xs text-neon-purple"></i>
+                    </div>
+                    <div>
+                      <p class="text-xs font-medium text-heading">Tokyo</p>
+                      <p class="text-[10px] text-muted">00:00 – 08:00</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-muted/10 text-muted">Closed</span>
+                </div>
+                <div class="flex items-center justify-between p-3">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-warn/10 flex items-center justify-center">
+                      <i class="ph-bold ph-buildings text-xs text-warn"></i>
+                    </div>
+                    <div>
+                      <p class="text-xs font-medium text-heading">Sydney</p>
+                      <p class="text-[10px] text-muted">22:00 – 06:00</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-muted/10 text-muted">Closed</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between mt-3 pt-3 border-t border-border shrink-0">
+                <div class="flex items-center gap-1.5">
+                  <i class="ph ph-clock text-xs text-accent"></i><span class="text-xs text-muted">2 active</span>
+                </div>
+                <span class="text-xs text-warn font-medium">Overlap zone</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ══════════════════════════════════════════════════════════
+             ROW 4: Symbol Details (6) + Spread (3) + Hours (3) — Asymmetric
+             ══════════════════════════════════════════════════════════ -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-12 gap-6">
+            <!-- Symbol Details (6 cols) -->
+            <div class="group sm:col-span-2 xl:col-span-6 rounded-lg bg-card border border-border p-5 flex flex-col hover:border-accent-blue/20 transition-all duration-200">
+              <div class="flex flex-wrap gap-3 items-start justify-between mb-5 shrink-0">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-accent-blue/10 flex items-center justify-center group-hover:bg-accent-blue/15 transition-colors duration-200">
+                    <i class="ph-bold ph-info text-lg text-accent-blue"></i>
+                  </div>
+                  <div>
+                    <h2 class="text-base font-semibold text-heading">
+                      Symbol Details
+                    </h2>
+                    <p class="text-xs text-muted">EURUSD overview</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide bg-accent/10 text-accent border border-accent/20">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+                  Tradable
+                </span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 flex-1 min-h-0">
+                <div class="rounded-lg bg-subtle border border-border p-3">
+                  <p class="text-[10px] text-muted mb-1">Bid / Ask</p>
+                  <p class="text-sm font-bold text-heading">1.0842 / 1.0843</p>
+                </div>
+                <div class="rounded-lg bg-subtle border border-border p-3">
+                  <p class="text-[10px] text-muted mb-1">Spread</p>
+                  <p class="text-sm font-bold text-heading">1.2 pips</p>
+                </div>
+                <div class="rounded-lg bg-subtle border border-border p-3">
+                  <p class="text-[10px] text-muted mb-1">Leverage</p>
+                  <p class="text-sm font-bold text-heading">1:500</p>
+                </div>
+                <div class="rounded-lg bg-subtle border border-border p-3">
+                  <p class="text-[10px] text-muted mb-1">Margin</p>
+                  <p class="text-sm font-bold text-heading">0.20%</p>
+                </div>
+                <div class="rounded-lg bg-subtle border border-border p-3">
+                  <p class="text-[10px] text-muted mb-1">Swap Long</p>
+                  <p class="text-sm font-bold text-heading">-$2.40</p>
+                </div>
+                <div class="rounded-lg bg-subtle border border-border p-3">
+                  <p class="text-[10px] text-muted mb-1">Swap Short</p>
+                  <p class="text-sm font-bold text-heading">+$0.80</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2 items-center justify-between mt-3 pt-3 border-t border-border shrink-0">
+                <div class="flex items-center gap-4">
+                  <div class="flex items-center gap-1.5">
+                    <i class="ph ph-clock text-xs text-muted"></i><span class="text-xs text-muted">24h vol: 22.1K</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <i class="ph ph-trend-up text-xs text-accent"></i><span class="text-xs text-muted">+0.42%</span>
+                  </div>
+                </div>
+                <button class="px-3 py-1.5 rounded-lg bg-accent text-app-bg text-xs font-medium hover:bg-accent/90 transition-colors duration-200">
+                  Trade EURUSD
+                </button>
+              </div>
+            </div>
+
+            <!-- Spread / Liquidity (3 cols) -->
+            <div class="group xl:col-span-3 rounded-lg bg-card border border-border p-5 flex flex-col hover:border-accent/20 transition-all duration-200">
+              <div class="flex items-start justify-between mb-5 shrink-0">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-lg bg-accent/10 flex items-center justify-center group-hover:bg-accent/15 transition-colors duration-200">
+                    <i class="ph-bold ph-arrows-horizontal text-base text-accent"></i>
+                  </div>
+                  <div>
+                    <h2 class="text-sm font-semibold text-heading">
+                      Tight Spreads
+                    </h2>
+                    <p class="text-[10px] text-muted">Lowest spreads now</p>
+                  </div>
+                </div>
+              </div>
+              <div class="rounded-lg bg-subtle/40 border border-border/50 divide-y divide-border/50 flex-1 min-h-0">
+                <div class="flex items-center justify-between p-2.5">
+                  <span class="text-xs text-text">US500</span><span class="text-xs font-semibold text-heading">0.8</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5">
+                  <span class="text-xs text-text">EURUSD</span><span class="text-xs font-semibold text-heading">1.2</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5">
+                  <span class="text-xs text-text">USDJPY</span><span class="text-xs font-semibold text-heading">1.4</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5">
+                  <span class="text-xs text-text">GBPUSD</span><span class="text-xs font-semibold text-heading">1.6</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5">
+                  <span class="text-xs text-text">GBPJPY</span><span class="text-xs font-semibold text-heading">2.4</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between mt-3 pt-3 border-t border-border shrink-0">
+                <span class="text-[10px] text-muted">Tightest: US500</span>
+                <span class="text-[10px] text-accent font-medium">0.8 pips</span>
+              </div>
+            </div>
+
+            <!-- Trading Hours (3 cols) -->
+            <div class="group xl:col-span-3 rounded-lg bg-card border border-border p-5 flex flex-col hover:border-warn/20 transition-all duration-200">
+              <div class="flex items-start justify-between mb-5 shrink-0">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-lg bg-warn/10 flex items-center justify-center group-hover:bg-warn/15 transition-colors duration-200">
+                    <i class="ph-bold ph-calendar-blank text-base text-warn"></i>
+                  </div>
+                  <div>
+                    <h2 class="text-sm font-semibold text-heading">
+                      Trading Hours
+                    </h2>
+                    <p class="text-[10px] text-muted">By asset class</p>
+                  </div>
+                </div>
+              </div>
+              <div class="rounded-lg bg-subtle/40 border border-border/50 divide-y divide-border/50 flex-1 min-h-0">
+                <div class="flex items-center justify-between p-2.5">
+                  <span class="text-xs text-text">Forex</span><span class="text-[10px] text-muted">Sun 22 – Fri 22</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5">
+                  <span class="text-xs text-text">Crypto</span><span class="text-[10px] text-muted">24/7</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5">
+                  <span class="text-xs text-text">Indices</span><span class="text-[10px] text-muted">Mon–Fri 08–21</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5">
+                  <span class="text-xs text-text">Commodities</span><span class="text-[10px] text-muted">Mon–Fri 01–23</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5">
+                  <span class="text-xs text-text">Metals</span><span class="text-[10px] text-muted">Mon–Fri 01–23</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between mt-3 pt-3 border-t border-border shrink-0">
+                <span class="text-[10px] text-muted">All times GMT</span>
+                <span class="text-[10px] text-warn font-medium">Crypto: 24/7</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <nav id="mobile-bottom-nav" class="fixed bottom-0 left-0 right-0 z-30 bg-card border-t border-border lg:hidden" aria-label="Mobile navigation">
+        <div class="flex items-center justify-around h-16 px-2">
+          <a href="index.html" class="flex flex-col items-center gap-1 px-3 py-1.5 text-muted hover:text-heading transition-colors duration-200">
+            <i class="ph-bold ph-house text-xl"></i>
+            <span class="text-[10px] font-medium">Home</span>
+          </a>
+          <a href="trade-history.html" class="flex flex-col items-center gap-1 px-3 py-1.5 text-muted hover:text-heading transition-colors duration-200">
+            <i class="ph-bold ph-chart-line-up text-xl"></i>
+            <span class="text-[10px] font-medium">Trades</span>
+          </a>
+          <a href="pnl-analytics.html" class="flex flex-col items-center gap-1 px-3 py-1.5 text-muted hover:text-heading transition-colors duration-200">
+            <i class="ph-bold ph-trophy text-xl"></i>
+            <span class="text-[10px] font-medium">Performance</span>
+          </a>
+          <a href="payout-history.html" class="flex flex-col items-center gap-1 px-3 py-1.5 text-muted hover:text-heading transition-colors duration-200">
+            <i class="ph-bold ph-money text-xl"></i>
+            <span class="text-[10px] font-medium">Payouts</span>
+          </a>
+          <button id="mobile-more-btn" class="flex flex-col items-center gap-1 px-3 py-1.5 text-muted hover:text-heading transition-colors duration-200" aria-label="More options">
+            <i class="ph-bold ph-dots-three-outline text-xl"></i>
+            <span class="text-[10px] font-medium">More</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- ── Mobile "More" Bottom Sheet ─────────────────────────────── -->
+      <div id="mobile-bottom-sheet" class="fixed inset-0 z-50 opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden" role="dialog" aria-modal="true" aria-label="More options" aria-hidden="true">
+        <!-- Overlay -->
+        <div class="absolute inset-0 bottom-sheet-overlay" id="bottom-sheet-overlay"></div>
+
+        <!-- Sheet -->
+        <div class="absolute bottom-0 left-0 right-0 bg-card rounded-t-2xl border-t border-border transform translate-y-full transition-transform duration-300 ease-out" id="bottom-sheet-content">
+          <!-- Drag handle -->
+          <div class="flex justify-center pt-3 pb-2">
+            <div class="w-10 h-1 rounded-full bg-border"></div>
+          </div>
+
+          <!-- Sheet menu -->
+          <div class="px-4 pb-6 space-y-1">
+            <p class="text-[10px] font-semibold uppercase tracking-[0.1em] text-muted/50 px-3 py-2">
+              More
+            </p>
+            <a href="my-challenge-status.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text hover:bg-subtle transition-colors duration-200">
+              <i class="ph-bold ph-flag-banner text-lg text-warn"></i>
+              <span class="text-sm font-medium">Challenges</span>
+            </a>
+            <a href="risk-violations.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text hover:bg-subtle transition-colors duration-200">
+              <i class="ph-bold ph-shield-warning text-lg text-negative"></i>
+              <span class="text-sm font-medium">Risk Center</span>
+            </a>
+            <a href="my-tickets.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text hover:bg-subtle transition-colors duration-200">
+              <i class="ph-bold ph-headset text-lg text-accent-blue"></i>
+              <span class="text-sm font-medium">Support</span>
+            </a>
+            <a href="platform-updates.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text hover:bg-subtle transition-colors duration-200">
+              <i class="ph-bold ph-megaphone text-lg text-warn"></i>
+              <span class="text-sm font-medium">Announcements</span>
+            </a>
+            <a href="appearance.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text hover:bg-subtle transition-colors duration-200">
+              <i class="ph-bold ph-gear text-lg text-muted"></i>
+              <span class="text-sm font-medium">Settings</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- /#app -->
+  <script defer="" src="index.js"></script></body>
+</html>

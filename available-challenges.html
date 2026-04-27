@@ -1,0 +1,1626 @@
+﻿<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Theme must be applied BEFORE any render-blocking resource -->
+    <script>
+      (function () {
+        var t = localStorage.getItem('propvault-theme');
+        if (!t) {
+          t = window.matchMedia('(prefers-color-scheme: light)').matches
+            ? 'light'
+            : 'dark';
+        }
+        document.documentElement.classList.remove('light', 'dark');
+        document.documentElement.classList.add(t);
+      })();
+    </script>
+    <meta name="description" content="PropVault – Professional Prop Firm & Funded Trading Dashboard for traders and prop firms.">
+    <meta name="keywords" content="prop firm, funded trading, dashboard, trading platform, prop vault">
+    <meta name="author" content="PropVault">
+    <title>PropVault – Prop Firm & Funded Trading Dashboard</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link rel="icon" href="assets/images/favicon.ico">
+    <link href="css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Phosphor Icons -->
+    <script src="%40phosphor-icons/web%402.1.1/src/index.js"></script>
+  <link href="assets/css/index.css" rel="stylesheet"></head>
+  <body class="bg-app-bg text-text font-['Inter']">
+    <!-- ====================================================================
+       APP SHELL
+       ==================================================================== -->
+    <div id="app" class="relative min-h-dvh">
+      <!-- ==================================================================
+         SIDEBAR – Desktop fixed / Mobile off-canvas drawer
+         ================================================================== -->
+<aside id="sidebar" class="fixed top-0 left-0 z-50 h-full bg-card border-r border-border sidebar-transition flex flex-col max-lg:-translate-x-full max-lg:w-[260px] lg:translate-x-0 lg:w-[260px]" role="navigation" aria-label="Main navigation">
+  <!-- ── Brand ────────────────────────────────────────────────────── -->
+  <div class="flex items-center justify-between h-20 px-5 border-b border-border shrink-0">
+    <a href="index.htm" class="flex items-center gap-2.5 overflow-hidden" aria-label="PropVault Home">
+      <img src="assets/images/logo.png" alt="PropVault" class="sidebar-logo-dark">
+      <img src="assets/images/logo2.png" alt="PropVault" class="sidebar-logo-light">
+    </a>
+    <!-- Collapse toggle (desktop only) -->
+    <button id="sidebar-collapse-btn" class="hidden lg:flex items-center justify-center w-8 h-8 rounded-lg text-muted hover:text-heading hover:bg-subtle transition-colors duration-200 shrink-0" aria-label="Toggle sidebar">
+      <i class="ph-bold ph-caret-line-left text-sm transition-transform duration-300"></i>
+    </button>
+  </div>
+
+  <!-- ── Navigation ───────────────────────────────────────────────── -->
+  <nav class="flex-1 overflow-y-auto overflow-x-hidden py-4 px-3 space-y-1" id="sidebar-nav">
+    <!-- ─── CORE ───────────────────────────────────────────────── -->
+    <div class="sidebar-group" data-group="core">
+      <p class="sidebar-section-label px-3 mb-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted/50">
+        Core
+      </p>
+
+      <!-- Dashboard -->
+      <div class="sidebar-menu-item" data-menu="dashboard">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap">
+            <i class="ph-bold ph-squares-four text-lg text-accent"></i>
+          </span>
+          <span class="sidebar-label flex-1 text-left truncate">Dashboard</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <!-- Submenu (accordion in expanded / floating in collapsed) -->
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="index.htm" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Overview</span>
+          </a>
+          <a href="live-stats.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Live Stats</span>
+          </a>
+          <a href="alerts-flags.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Alerts &amp; Flags</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── TRADING ────────────────────────────────────────────── -->
+    <div class="sidebar-group" data-group="trading">
+      <p class="sidebar-section-label px-3 mb-3 mt-6 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted/50">
+        Trading
+      </p>
+
+      <!-- Trading -->
+      <div class="sidebar-menu-item" data-menu="trading">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap"><i class="ph-bold ph-chart-line-up text-lg text-accent-blue"></i></span>
+          <span class="sidebar-label flex-1 text-left truncate">Trading</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="trade-history.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Trade History</span>
+          </a>
+          <a href="positions.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Positions</span>
+          </a>
+          <a href="orders.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Orders</span>
+          </a>
+          <a href="instruments.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Instruments</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Performance -->
+      <div class="sidebar-menu-item" data-menu="performance">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap"><i class="ph-bold ph-trophy text-lg text-neon-purple"></i></span>
+          <span class="sidebar-label flex-1 text-left truncate">Performance</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="pnl-analytics.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">PnL Analytics</span>
+          </a>
+          <a href="win-rate.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Win Rate &amp; Streaks</span>
+          </a>
+          <a href="equity-curve.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Equity Curve</span>
+          </a>
+          <a href="session-breakdown.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Session Breakdown</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── CHALLENGES ─────────────────────────────────────────── -->
+    <div class="sidebar-group" data-group="challenges">
+      <p class="sidebar-section-label px-3 mb-3 mt-6 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted/50">
+        Challenges
+      </p>
+
+      <div class="sidebar-menu-item" data-menu="challenges">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap"><i class="ph-bold ph-flag-banner text-lg text-warn"></i></span>
+          <span class="sidebar-label flex-1 text-left truncate">Challenges</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="available-challenges.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Available Challenges</span>
+          </a>
+          <a href="my-challenge-status.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">My Challenge Status</span>
+          </a>
+          <a href="rules-objectives.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Rules &amp; Objectives</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── FUNDED ACCOUNTS ────────────────────────────────────── -->
+    <div class="sidebar-group" data-group="funded-accounts">
+      <p class="sidebar-section-label px-3 mb-3 mt-6 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted/50">
+        Funded Accounts
+      </p>
+
+      <div class="sidebar-menu-item" data-menu="funded-accounts">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap"><i class="ph-bold ph-wallet text-lg text-accent"></i></span>
+          <span class="sidebar-label flex-1 text-left truncate">Funded Accounts</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="my-funded-accounts.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">My Funded Accounts</span>
+          </a>
+          <a href="account-limits.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Account Limits</span>
+          </a>
+          <a href="scaling-plan.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Scaling Plan</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── RISK & COMPLIANCE ──────────────────────────────────── -->
+    <div class="sidebar-group" data-group="risk-compliance">
+      <p class="sidebar-section-label px-3 mb-3 mt-6 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted/50">
+        Risk &amp; Compliance
+      </p>
+
+      <!-- Risk Center -->
+      <div class="sidebar-menu-item" data-menu="risk-center">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap"><i class="ph-bold ph-shield-warning text-lg text-negative"></i></span>
+          <span class="sidebar-label flex-1 text-left truncate">Risk Center</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="daily-drawdown.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Daily Drawdown</span>
+          </a>
+          <a href="max-drawdown.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Max Drawdown</span>
+          </a>
+          <a href="risk-violations.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Risk Violations</span>
+          </a>
+          <a href="risk-calculator.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Risk Calculator</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- KYC / Verification -->
+      <div class="sidebar-menu-item" data-menu="kyc">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap"><i class="ph-bold ph-identification-card text-lg text-accent-blue"></i></span>
+          <span class="sidebar-label flex-1 text-left truncate">KYC / Verification</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="identity-verification.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Identity Verification</span>
+          </a>
+          <a href="documents.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Documents</span>
+          </a>
+          <a href="verification-status.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Verification Status</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── PAYOUTS ────────────────────────────────────────────── -->
+    <div class="sidebar-group" data-group="payouts">
+      <p class="sidebar-section-label px-3 mb-3 mt-6 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted/50">
+        Payouts
+      </p>
+
+      <div class="sidebar-menu-item" data-menu="payouts">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap"><i class="ph-bold ph-money text-lg text-accent"></i></span>
+          <span class="sidebar-label flex-1 text-left truncate">Payouts</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="request-payout.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Request Payout</span>
+          </a>
+          <a href="payout-history.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Payout History</span>
+          </a>
+          <a href="payment-methods.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Payment Methods</span>
+          </a>
+          <a href="tax-invoice.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Tax / Invoice Details</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── COMMUNITY & SUPPORT ────────────────────────────────── -->
+    <div class="sidebar-group" data-group="community-support">
+      <p class="sidebar-section-label px-3 mb-3 mt-6 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted/50">
+        Community &amp; Support
+      </p>
+
+      <!-- Support -->
+      <div class="sidebar-menu-item" data-menu="support">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap"><i class="ph-bold ph-headset text-lg text-accent-blue"></i></span>
+          <span class="sidebar-label flex-1 text-left truncate">Support</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="create-ticket.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Create Ticket</span>
+          </a>
+          <a href="my-tickets.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">My Tickets</span>
+          </a>
+          <a href="knowledge-base.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Knowledge Base</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Announcements -->
+      <div class="sidebar-menu-item" data-menu="announcements">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap"><i class="ph-bold ph-megaphone text-lg text-warn"></i></span>
+          <span class="sidebar-label flex-1 text-left truncate">Announcements</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="platform-updates.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Platform Updates</span>
+          </a>
+          <a href="maintenance-notices.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Maintenance Notices</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── ADMIN / FIRM (stronger separation) ────────────────── -->
+    <div class="sidebar-group border-t border-border mt-4 pt-4" data-group="admin" data-admin-only="true">
+      <p class="sidebar-section-label px-3 mb-3 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted/50">
+        <span class="inline-flex items-center gap-1.5">
+          Admin / Firm
+          <span class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wide bg-neon-purple/15 text-neon-purple">
+            Admin
+          </span>
+        </span>
+      </p>
+
+      <div class="sidebar-menu-item" data-menu="prop-firm-management">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap"><i class="ph-bold ph-buildings text-lg text-neon-purple"></i></span>
+          <span class="sidebar-label flex-1 text-left truncate">Prop Firm Management</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="traders.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Traders</span>
+          </a>
+          <a href="challenges-setup.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Challenges Setup</span>
+          </a>
+          <a href="rules-engine.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Rules Engine</span>
+          </a>
+          <a href="profit-split.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Profit Split Settings</span>
+          </a>
+          <a href="payout-approvals.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Payout Approvals</span>
+          </a>
+          <a href="integrations.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Integrations</span>
+          </a>
+          <a href="audit-logs.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Audit Logs</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── SETTINGS ──────────────────────────────────────────── -->
+    <div class="sidebar-group" data-group="settings">
+      <p class="sidebar-section-label px-3 mb-3 mt-6 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted/50">
+        Settings
+      </p>
+
+      <div class="sidebar-menu-item" data-menu="settings">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap"><i class="ph-bold ph-gear text-lg text-muted"></i></span>
+          <span class="sidebar-label flex-1 text-left truncate">Settings</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="profile.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Profile</span>
+          </a>
+          <a href="security.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Security</span>
+          </a>
+          <a href="notifications-settings.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Notifications</span>
+          </a>
+          <a href="appearance.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Appearance</span>
+          </a>
+          <a href="language.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Language</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Sidebar Footer ─────────────────────────────────────── -->
+  <div class="shrink-0 border-t border-border px-3 py-3 space-y-2.5">
+    <!-- Account status indicator -->
+    <div class="sidebar-label flex items-center gap-2 px-2">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide status-badge-active">
+        <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+        Active
+      </span>
+      <span class="text-xs text-muted truncate">$50K Challenge</span>
+    </div>
+
+    <!-- User panel with hover -->
+    <div class="sidebar-user-panel flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer">
+      <div class="w-9 h-9 rounded-full flex items-center justify-center shrink-0">
+        <img src="assets/images/author1.jpg" alt="Author" class="w-full h-full rounded-full">
+      </div>
+      <div class="sidebar-label flex-1 min-w-0">
+        <p class="text-sm font-medium text-heading truncate">John Doe</p>
+        <p class="text-[11px] text-muted truncate">Funded Trader</p>
+      </div>
+      <button class="sidebar-label w-8 h-8 rounded-lg flex items-center justify-center text-muted hover:text-negative hover:bg-subtle transition-colors duration-200" aria-label="Logout">
+        <i class="ph-bold ph-sign-out text-base"></i>
+      </button>
+    </div>
+  </div>
+</aside>
+
+<!-- ── Mobile sidebar overlay ─────────────────────────────────── -->
+<div id="sidebar-overlay" class="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden" aria-hidden="true"></div>
+
+
+      <!-- ==================================================================
+         TOP BAR
+         ================================================================== -->
+      <header id="topbar" class="fixed top-0 right-0 z-20 h-16 bg-card/80 backdrop-blur-xl border-b border-border/50 transition-all duration-300 topbar-glass left-0 lg:left-[260px]">
+        <div class="flex items-center justify-between h-full px-4 lg:px-6">
+          <!-- ── Left: Toggle + Breadcrumb + Market Status ──────────── -->
+          <div class="flex items-center gap-3">
+            <!-- Mobile sidebar toggle -->
+            <button id="mobile-sidebar-toggle" class="lg:hidden flex items-center justify-center w-9 h-9 rounded-xl text-muted hover:text-heading hover:bg-subtle/80 transition-colors duration-200" aria-label="Open sidebar menu">
+              <i class="ph-bold ph-list text-xl"></i>
+            </button>
+
+            <!-- Breadcrumb -->
+            <nav aria-label="Breadcrumb" class="hidden sm:flex items-center gap-1.5 text-sm">
+              <a href="index.html" class="text-muted hover:text-heading transition-colors duration-200">Challenges</a>
+              <span class="text-muted/60">/</span>
+              <span class="text-heading font-medium">Available Challenges</span>
+            </nav>
+
+            <!-- Market status badge -->
+            <div id="market-status-badge" class="hidden md:flex items-center gap-2 ml-3 px-3 py-1.5 rounded-full bg-accent/10 border border-accent/20">
+              <span id="market-status-dot" class="w-2 h-2 rounded-full bg-accent market-dot-pulse"></span>
+              <span id="market-status-text" class="text-xs font-medium text-accent">Market Open</span>
+              <span id="market-session-label" class="text-xs text-muted hidden lg:inline">·</span>
+            </div>
+          </div>
+
+                    <div class="hidden xxl:flex flex-1 max-w-md mx-5">
+            <div class="relative w-full group">
+              <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-muted/70 text-base group-focus-within:text-accent transition-colors duration-200"></i>
+              <input id="topbar-search" type="text" placeholder="Search symbol, trader, ticket..." class="w-full h-10 pl-10 pr-16 rounded-xl bg-subtle/50 border border-border/50 text-sm text-text placeholder:text-muted/50 focus:outline-none focus:border-accent/40 focus:bg-subtle focus:ring-2 focus:ring-accent/10 transition-all duration-200" aria-label="Global search" role="searchbox" autocomplete="off">
+              <!-- Clear button (shown only when input has value) -->
+              <button id="search-clear-btn" class="absolute right-3.5 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-lg bg-muted/15 text-muted hover:bg-muted/30 hover:text-heading flex items-center justify-center cursor-pointer transition-colors duration-150 hidden" aria-label="Clear search">
+                <i class="ph-bold ph-x text-xs"></i>
+              </button>
+              <kbd class="absolute right-3.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-medium text-muted/50 bg-app-bg/60 rounded-md border border-border/50 hidden lg:inline" id="search-kbd">
+                /
+              </kbd>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 lg:gap-3">
+  <!-- ── 1. Notifications ─────────────────────────────────── -->
+  <div class="relative" id="notifications-wrapper">
+    <button id="notifications-btn" class="relative flex items-center justify-center w-10 h-10 rounded-xl bg-subtle border border-border text-muted hover:bg-card hover:text-heading hover:border-accent/30 transition-all duration-200" aria-label="Notifications" aria-expanded="false" aria-haspopup="true">
+      <i class="ph-bold ph-bell text-lg"></i>
+      <!-- Count badge -->
+      <span id="notifications-badge" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-negative text-white text-[10px] font-bold leading-none flex items-center justify-center ring-2 ring-card transition-opacity duration-200">
+        3
+      </span>
+    </button>
+
+    <!-- Notifications dropdown -->
+    <div id="notifications-dropdown" class="absolute -right-30 sm:right-0 top-full mt-2.5 w-62 sm:w-80 bg-card border border-border rounded-xl shadow-lg shadow-black/10 opacity-0 pointer-events-none scale-95 origin-top-right transition-all duration-200 z-50" role="menu">
+      <!-- Header -->
+      <div class="px-4 py-3 border-b border-border flex items-center justify-between">
+        <h3 class="text-sm font-semibold text-heading">Notifications</h3>
+        <button class="text-xs text-accent hover:text-accent/80 font-medium transition-colors duration-200" role="menuitem" tabindex="-1">
+          Mark all read
+        </button>
+      </div>
+
+      <!-- Notification items -->
+      <div class="p-1.5 max-h-72 overflow-y-auto space-y-0.5">
+        <!-- Trade executed -->
+        <div class="flex items-start gap-3 px-3 py-2.5 rounded-lg hover:bg-subtle transition-colors duration-200 cursor-pointer" role="menuitem" tabindex="-1">
+          <div class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center shrink-0">
+            <i class="ph-bold ph-check-circle text-sm text-accent"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm text-heading font-medium">Trade Executed</p>
+            <p class="text-xs text-muted mt-0.5 truncate">
+              EURUSD Buy 1.5 lots filled at 1.0842
+            </p>
+            <p class="text-[11px] text-muted/50 mt-1">2 min ago</p>
+          </div>
+        </div>
+        <!-- Margin warning -->
+        <div class="flex items-start gap-3 px-3 py-2.5 rounded-lg hover:bg-subtle transition-colors duration-200 cursor-pointer" role="menuitem" tabindex="-1">
+          <div class="w-8 h-8 rounded-lg bg-warn/10 flex items-center justify-center shrink-0">
+            <i class="ph-bold ph-warning text-sm text-warn"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm text-heading font-medium">Margin Warning</p>
+            <p class="text-xs text-muted mt-0.5 truncate">
+              Account margin dropped below 150%
+            </p>
+            <p class="text-[11px] text-muted/50 mt-1">15 min ago</p>
+          </div>
+        </div>
+        <!-- Payout processed -->
+        <div class="flex items-start gap-3 px-3 py-2.5 rounded-lg hover:bg-subtle transition-colors duration-200 cursor-pointer" role="menuitem" tabindex="-1">
+          <div class="w-8 h-8 rounded-lg bg-accent-blue/10 flex items-center justify-center shrink-0">
+            <i class="ph-bold ph-money text-sm text-accent-blue"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm text-heading font-medium">Payout Processed</p>
+            <p class="text-xs text-muted mt-0.5 truncate">
+              $2,450.00 withdrawal completed
+            </p>
+            <p class="text-[11px] text-muted/50 mt-1">1 hour ago</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="px-4 py-2.5 border-t border-border">
+        <button class="w-full text-center text-xs font-medium text-accent hover:text-accent/80 transition-colors duration-200" role="menuitem" tabindex="-1">
+          View all notifications
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 2. Quick Actions ─────────────────────────────────── -->
+  <div class="relative" id="quick-actions-wrapper">
+    <button id="quick-actions-btn" class="flex items-center gap-2 h-10 px-3 sm:px-4 rounded-xl bg-subtle border border-border text-text text-sm font-medium hover:bg-card hover:text-heading hover:border-accent/30 transition-all duration-200" aria-expanded="false" aria-haspopup="true">
+      <i class="ph-bold ph-lightning text-base text-accent"></i>
+      <span class="hidden 3xl:block!">Quick Actions</span>
+      <i class="ph-bold ph-caret-down text-xs text-muted hidden sm:block"></i>
+    </button>
+
+    <!-- Quick actions dropdown -->
+    <div id="quick-actions-dropdown" class="absolute right-0 top-full mt-2.5 w-48 sm:w-56 bg-card border border-border rounded-xl shadow-lg shadow-black/10 p-2 opacity-0 pointer-events-none scale-95 origin-top-right transition-all duration-200 z-50" role="menu">
+      <a href="trade-history.html" class="flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200" role="menuitem" tabindex="-1">
+        <div class="w-8 h-8 rounded-lg bg-accent-blue/10 flex items-center justify-center shrink-0">
+          <i class="ph-bold ph-upload-simple text-sm text-accent-blue"></i>
+        </div>
+        Import Trades
+      </a>
+      <a href="request-payout.html" class="flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200" role="menuitem" tabindex="-1">
+        <div class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center shrink-0">
+          <i class="ph-bold ph-money text-sm text-accent"></i>
+        </div>
+        Request Payout
+      </a>
+      <a href="available-challenges.html" class="flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200" role="menuitem" tabindex="-1">
+        <div class="w-8 h-8 rounded-lg bg-neon-purple/10 flex items-center justify-center shrink-0">
+          <i class="ph-bold ph-flag-banner text-sm text-neon-purple"></i>
+        </div>
+        New Challenge
+      </a>
+      <a href="create-ticket.html" class="flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200" role="menuitem" tabindex="-1">
+        <div class="w-8 h-8 rounded-lg bg-warn/10 flex items-center justify-center shrink-0">
+          <i class="ph-bold ph-ticket text-sm text-warn"></i>
+        </div>
+        Open Ticket
+      </a>
+    </div>
+  </div>
+
+  <!-- ── 3. Settings ──────────────────────────────────────── -->
+  <div class="relative" id="settings-wrapper">
+    <button id="settings-btn" class="flex items-center justify-center w-10 h-10 rounded-xl bg-subtle border border-border text-muted hover:bg-card hover:text-heading hover:border-accent/30 transition-all duration-200" aria-label="Settings" aria-expanded="false" aria-haspopup="true">
+      <i class="ph-bold ph-gear text-lg"></i>
+    </button>
+
+    <!-- Settings dropdown -->
+    <div id="settings-dropdown" class="absolute right-0 top-full mt-2.5 w-52 bg-card border border-border rounded-xl shadow-lg shadow-black/10 p-2 opacity-0 pointer-events-none scale-95 origin-top-right transition-all duration-200 z-50" role="menu">
+      <a href="appearance.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200" role="menuitem" tabindex="-1">
+        <i class="ph-bold ph-palette text-base text-neon-purple"></i>
+        Appearance
+      </a>
+      <a href="notifications-settings.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200" role="menuitem" tabindex="-1">
+        <i class="ph-bold ph-bell-ringing text-base text-accent-blue"></i>
+        Notifications
+      </a>
+      <a href="security.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200" role="menuitem" tabindex="-1">
+        <i class="ph-bold ph-shield-check text-base text-accent"></i>
+        Security
+      </a>
+      <a href="language.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200" role="menuitem" tabindex="-1">
+        <i class="ph-bold ph-translate text-base text-warn"></i>
+        Language
+      </a>
+      <!-- Theme toggle row — matches menu item pattern -->
+      <button id="theme-toggle" class="flex items-center justify-between w-full px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[-2px]" role="menuitem" tabindex="-1" aria-label="Toggle dark mode">
+        <!-- Left: icon + label (same gap/size as other items) -->
+        <span class="flex items-center gap-3 pointer-events-none">
+          <i class="ph-bold ph-moon-stars text-base text-muted"></i>
+          <span>Dark Mode</span>
+        </span>
+        <!-- Right: toggle switch -->
+        <span class="relative w-11 h-6 rounded-full bg-border border border-border transition-colors duration-200 shrink-0 pointer-events-none" id="theme-toggle-track">
+          <span class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-heading shadow-sm transition-transform duration-200" id="theme-toggle-knob"></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ── Divider ──────────────────────────────────────────── -->
+  <div class="hidden sm:block w-px h-6 bg-border"></div>
+
+  <!-- ── 4. User Profile ──────────────────────────────────── -->
+  <div class="relative" id="user-menu-wrapper">
+    <button id="user-menu-btn" class="flex items-center gap-2.5 h-10 pl-1 pr-1 sm:pr-3 rounded-full transition-all duration-200 cursor-pointer" aria-expanded="false" aria-haspopup="true">
+      <!-- Avatar -->
+      <span class="w-9 h-9 rounded-full bg-accent/15 flex items-center justify-center text-accent text-xs font-bold ring-2 ring-card">
+        <img src="assets/images/author1.jpg" alt="Author" class="w-full h-full rounded-full">
+      </span>
+      <!-- Name (hidden on mobile) -->
+      <span class="hidden xxl:block text-sm font-medium text-heading">John Doe</span>
+      <i class="ph-bold ph-caret-down text-xs text-muted hidden sm:block"></i>
+    </button>
+
+    <!-- User dropdown -->
+    <div id="user-menu-dropdown" class="absolute right-0 top-full mt-2.5 w-56 bg-card border border-border rounded-xl shadow-lg shadow-black/10 opacity-0 pointer-events-none scale-95 origin-top-right transition-all duration-200 z-50" role="menu">
+      <!-- User info header -->
+      <div class="px-4 py-3.5 border-b border-border">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0">
+            <img src="assets/images/author1.jpg" alt="Author" class="w-full h-full rounded-full">
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-semibold text-heading truncate">John Doe</p>
+            <p class="text-xs text-muted truncate">john@propvault.io</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menu items -->
+      <div class="p-1.5">
+        <a href="profile.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200" role="menuitem" tabindex="-1">
+          <i class="ph-bold ph-user-circle text-base text-muted"></i>
+          My Profile
+        </a>
+        <a href="appearance.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200" role="menuitem" tabindex="-1">
+          <i class="ph-bold ph-gear text-base text-muted"></i>
+          Settings
+        </a>
+        <a href="payment-methods.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200" role="menuitem" tabindex="-1">
+          <i class="ph-bold ph-credit-card text-base text-muted"></i>
+          Billing
+        </a>
+      </div>
+
+      <!-- Divider + Logout -->
+      <div class="p-1.5 border-t border-border">
+        <button class="flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm text-negative hover:bg-negative/10 transition-colors duration-200" role="menuitem" tabindex="-1">
+          <i class="ph-bold ph-sign-out text-base"></i>
+          Logout
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+        </div>
+      </header>
+
+      <!-- ==================================================================
+         MAIN CONTENT AREA
+         ================================================================== -->
+      <main id="main-content" class="pt-16 pb-20 lg:pb-0 min-h-dvh transition-all duration-300 lg:ml-[260px]">
+        <div class="p-4 lg:p-6 space-y-6">
+          <!-- ══════════════════════════════════════════════════════════
+             PAGE HEADER
+             ══════════════════════════════════════════════════════════ -->
+          <div class="flex flex-wrap sm:items-center sm:justify-between gap-4">
+            <div>
+              <h1 class="text-xl font-bold text-heading">
+                Available Challenges
+              </h1>
+              <p class="text-sm text-muted mt-0.5">
+                Choose a challenge to start your funded trading journey
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-subtle border border-border text-xs text-muted">
+                <i class="ph ph-stack text-sm"></i>
+                6 challenges available
+              </span>
+            </div>
+          </div>
+
+          <!-- ══════════════════════════════════════════════════════════
+             ROW 1: Featured Challenge (8) + Filters (4)
+             ══════════════════════════════════════════════════════════ -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+            <!-- Featured Challenge (8 cols) -->
+            <div class="group xl:col-span-8 rounded-lg bg-card border border-border p-5 flex flex-col hover:border-warn/20 transition-all duration-200">
+              <div class="flex flex-wrap gap-2 items-start justify-between mb-5 shrink-0">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-warn/10 flex items-center justify-center group-hover:bg-warn/15 transition-colors duration-200">
+                    <i class="ph-bold ph-flag-banner text-lg text-warn"></i>
+                  </div>
+                  <div>
+                    <h2 class="text-base font-semibold text-heading">
+                      $100K Funded Challenge
+                    </h2>
+                    <p class="text-xs text-muted">
+                      Most popular — 2-Phase Evaluation
+                    </p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide bg-warn/10 text-warn border border-warn/20">
+                  <i class="ph ph-star text-xs"></i>
+                  Popular
+                </span>
+              </div>
+              <!-- Metrics grid -->
+              <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xxl:grid-cols-6 gap-2.5 mb-3 shrink-0">
+                <div class="rounded-lg bg-subtle border border-border p-3">
+                  <p class="text-[10px] text-muted mb-1">Funding</p>
+                  <p class="text-base font-bold text-heading">$100,000</p>
+                </div>
+                <div class="rounded-lg bg-subtle border border-border p-3">
+                  <p class="text-[10px] text-muted mb-1">Profit Target</p>
+                  <p class="text-base font-bold text-heading">10%</p>
+                </div>
+                <div class="rounded-lg bg-subtle border border-border p-3">
+                  <p class="text-[10px] text-muted mb-1">Max DD</p>
+                  <p class="text-base font-bold text-negative">10%</p>
+                </div>
+                <div class="rounded-lg bg-subtle border border-border p-3">
+                  <p class="text-[10px] text-muted mb-1">Daily DD</p>
+                  <p class="text-base font-bold text-negative">5%</p>
+                </div>
+                <div class="rounded-lg bg-subtle border border-border p-3">
+                  <p class="text-[10px] text-muted mb-1">Min Days</p>
+                  <p class="text-base font-bold text-heading">5</p>
+                </div>
+                <div class="rounded-lg bg-subtle border border-border p-3">
+                  <p class="text-[10px] text-muted mb-1">Entry Fee</p>
+                  <p class="text-base font-bold text-heading">$499</p>
+                </div>
+              </div>
+              <!-- Details row -->
+              <div class="rounded-lg bg-subtle/40 border border-border/50 divide-y divide-border/50 flex-1 min-h-0">
+                <div class="flex items-center justify-between p-2.5">
+                  <span class="text-xs text-text">Profit Split</span>
+                  <span class="text-xs font-semibold text-accent">80/20</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5">
+                  <span class="text-xs text-text">Leverage</span>
+                  <span class="text-xs font-semibold text-heading">1:100</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5">
+                  <span class="text-xs text-text">Time Limit</span>
+                  <span class="text-xs font-semibold text-heading">30 days / phase</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5">
+                  <span class="text-xs text-text">Instruments</span>
+                  <span class="text-xs font-semibold text-heading">Forex, Crypto, Indices</span>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2 items-center justify-between mt-3 pt-3 border-t border-border shrink-0">
+                <div class="flex items-center gap-3">
+                  <div class="flex items-center gap-1.5">
+                    <i class="ph ph-users text-xs text-muted"></i><span class="text-xs text-muted">2,840 traders active</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <i class="ph ph-check-circle text-xs text-accent"></i><span class="text-xs text-muted">68% pass rate</span>
+                  </div>
+                </div>
+                <button class="px-4 py-2 rounded-lg bg-accent text-app-bg text-xs font-semibold hover:bg-accent/90 transition-colors duration-200">
+                  Start Challenge
+                </button>
+              </div>
+            </div>
+
+            <!-- Filters (4 cols) -->
+            <div class="group xl:col-span-4 rounded-lg bg-card border border-border p-5 flex flex-col hover:border-accent-blue/20 transition-all duration-200">
+              <div class="flex items-start justify-between mb-5 shrink-0">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-accent-blue/10 flex items-center justify-center group-hover:bg-accent-blue/15 transition-colors duration-200">
+                    <i class="ph-bold ph-funnel text-lg text-accent-blue"></i>
+                  </div>
+                  <div>
+                    <h2 class="text-base font-semibold text-heading">
+                      Filters
+                    </h2>
+                    <p class="text-xs text-muted">Narrow your search</p>
+                  </div>
+                </div>
+              </div>
+              <!-- Filter options -->
+              <div class="space-y-3 shrink-0">
+                <div>
+                  <label class="text-[10px] font-semibold uppercase tracking-wide text-muted/60 mb-1.5 block">Funding Size</label>
+                  <div class="flex items-center p-0.5 rounded-lg bg-subtle border border-border" data-toggle-group="f-size">
+                    <button class="toggle-btn flex-1 px-2 py-1.5 rounded-md text-[10px] cursor-pointer text-muted border border-transparent data-[active]:bg-card data-[active]:text-heading data-[active]:font-medium data-[active]:border-border transition-colors duration-200" data-active="">
+                      All
+                    </button>
+                    <button class="toggle-btn flex-1 px-2 py-1.5 rounded-md text-[10px] cursor-pointer text-muted border border-transparent data-[active]:bg-card data-[active]:text-heading data-[active]:font-medium data-[active]:border-border transition-colors duration-200">
+                      $10K
+                    </button>
+                    <button class="toggle-btn flex-1 px-2 py-1.5 rounded-md text-[10px] cursor-pointer text-muted border border-transparent data-[active]:bg-card data-[active]:text-heading data-[active]:font-medium data-[active]:border-border transition-colors duration-200">
+                      $50K
+                    </button>
+                    <button class="toggle-btn flex-1 px-2 py-1.5 rounded-md text-[10px] cursor-pointer text-muted border border-transparent data-[active]:bg-card data-[active]:text-heading data-[active]:font-medium data-[active]:border-border transition-colors duration-200">
+                      $100K+
+                    </button>
+                  </div>
+                </div>
+                <div>
+                  <label class="text-[10px] font-semibold uppercase tracking-wide text-muted/60 mb-1.5 block">Difficulty</label>
+                  <div class="flex items-center p-0.5 rounded-lg bg-subtle border border-border" data-toggle-group="f-diff">
+                    <button class="toggle-btn flex-1 px-2 py-1.5 rounded-md text-[10px] cursor-pointer text-muted border border-transparent data-[active]:bg-card data-[active]:text-heading data-[active]:font-medium data-[active]:border-border transition-colors duration-200" data-active="">
+                      All
+                    </button>
+                    <button class="toggle-btn flex-1 px-2 py-1.5 rounded-md text-[10px] cursor-pointer text-muted border border-transparent data-[active]:bg-card data-[active]:text-heading data-[active]:font-medium data-[active]:border-border transition-colors duration-200">
+                      Easy
+                    </button>
+                    <button class="toggle-btn flex-1 px-2 py-1.5 rounded-md text-[10px] cursor-pointer text-muted border border-transparent data-[active]:bg-card data-[active]:text-heading data-[active]:font-medium data-[active]:border-border transition-colors duration-200">
+                      Medium
+                    </button>
+                    <button class="toggle-btn flex-1 px-2 py-1.5 rounded-md text-[10px] cursor-pointer text-muted border border-transparent data-[active]:bg-card data-[active]:text-heading data-[active]:font-medium data-[active]:border-border transition-colors duration-200">
+                      Hard
+                    </button>
+                  </div>
+                </div>
+                <div>
+                  <label class="text-[10px] font-semibold uppercase tracking-wide text-muted/60 mb-1.5 block">Price Range</label>
+                  <div class="flex items-center p-0.5 rounded-lg bg-subtle border border-border" data-toggle-group="f-price">
+                    <button class="toggle-btn flex-1 px-2 py-1.5 rounded-md text-[10px] cursor-pointer text-muted border border-transparent data-[active]:bg-card data-[active]:text-heading data-[active]:font-medium data-[active]:border-border transition-colors duration-200" data-active="">
+                      All
+                    </button>
+                    <button class="toggle-btn flex-1 px-2 py-1.5 rounded-md text-[10px] cursor-pointer text-muted border border-transparent data-[active]:bg-card data-[active]:text-heading data-[active]:font-medium data-[active]:border-border transition-colors duration-200">
+                      &lt;$100
+                    </button>
+                    <button class="toggle-btn flex-1 px-2 py-1.5 rounded-md text-[10px] cursor-pointer text-muted border border-transparent data-[active]:bg-card data-[active]:text-heading data-[active]:font-medium data-[active]:border-border transition-colors duration-200">
+                      $100–$500
+                    </button>
+                    <button class="toggle-btn flex-1 px-2 py-1.5 rounded-md text-[10px] cursor-pointer text-muted border border-transparent data-[active]:bg-card data-[active]:text-heading data-[active]:font-medium data-[active]:border-border transition-colors duration-200">
+                      $500+
+                    </button>
+                  </div>
+                </div>
+                <div>
+                  <label class="text-[10px] font-semibold uppercase tracking-wide text-muted/60 mb-1.5 block">Phase Type</label>
+                  <div class="flex items-center p-0.5 rounded-lg bg-subtle border border-border" data-toggle-group="f-phase">
+                    <button class="toggle-btn flex-1 px-2 py-1.5 rounded-md text-[10px] cursor-pointer text-muted border border-transparent data-[active]:bg-card data-[active]:text-heading data-[active]:font-medium data-[active]:border-border transition-colors duration-200" data-active="">
+                      All
+                    </button>
+                    <button class="toggle-btn flex-1 px-2 py-1.5 rounded-md text-[10px] cursor-pointer text-muted border border-transparent data-[active]:bg-card data-[active]:text-heading data-[active]:font-medium data-[active]:border-border transition-colors duration-200">
+                      1-Phase
+                    </button>
+                    <button class="toggle-btn flex-1 px-2 py-1.5 rounded-md text-[10px] cursor-pointer text-muted border border-transparent data-[active]:bg-card data-[active]:text-heading data-[active]:font-medium data-[active]:border-border transition-colors duration-200">
+                      2-Phase
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <!-- Quick stats -->
+              <div class="rounded-lg bg-subtle/40 border border-border/50 divide-y divide-border/50 flex-1 min-h-0 mt-3">
+                <div class="flex items-center justify-between p-2.5">
+                  <span class="text-xs text-text">Showing</span>
+                  <span class="text-xs font-semibold text-heading">6 of 6</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5">
+                  <span class="text-xs text-text">Price Range</span>
+                  <span class="text-xs font-semibold text-heading">$79 – $1,499</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5">
+                  <span class="text-xs text-text">Avg Pass Rate</span>
+                  <span class="text-xs font-semibold text-accent">68%</span>
+                </div>
+              </div>
+              <div class="mt-3 pt-3 border-t border-border shrink-0">
+                <button class="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-subtle border border-border text-xs font-medium text-text hover:bg-card hover:text-heading transition-colors duration-200">
+                  <i class="ph ph-arrows-counter-clockwise text-sm"></i>
+                  Reset All Filters
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ══════════════════════════════════════════════════════════
+             ROW 2: Challenge Cards (4 + 4 + 4)
+             ══════════════════════════════════════════════════════════ -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-12 gap-6">
+            <!-- $10K Challenge -->
+            <div class="group xl:col-span-4 rounded-lg bg-card border border-border p-5 flex flex-col hover:border-accent/20 transition-all duration-200">
+              <div class="flex items-start justify-between mb-5 shrink-0">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center group-hover:bg-accent/15 transition-colors duration-200">
+                    <i class="ph-bold ph-flag-banner text-lg text-accent"></i>
+                  </div>
+                  <div>
+                    <h2 class="text-sm font-semibold text-heading">
+                      $10K Starter
+                    </h2>
+                    <p class="text-[10px] text-muted">2-Phase · Beginner</p>
+                  </div>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2 mb-3 shrink-0">
+                <div class="rounded-lg bg-subtle border border-border p-2.5">
+                  <p class="text-[10px] text-muted mb-0.5">Funding</p>
+                  <p class="text-sm font-bold text-heading">$10,000</p>
+                </div>
+                <div class="rounded-lg bg-subtle border border-border p-2.5">
+                  <p class="text-[10px] text-muted mb-0.5">Target</p>
+                  <p class="text-sm font-bold text-heading">8%</p>
+                </div>
+                <div class="rounded-lg bg-subtle border border-border p-2.5">
+                  <p class="text-[10px] text-muted mb-0.5">Max DD</p>
+                  <p class="text-sm font-bold text-negative">10%</p>
+                </div>
+                <div class="rounded-lg bg-subtle border border-border p-2.5">
+                  <p class="text-[10px] text-muted mb-0.5">Daily DD</p>
+                  <p class="text-sm font-bold text-negative">5%</p>
+                </div>
+              </div>
+              <div class="rounded-lg bg-subtle/40 border border-border/50 divide-y divide-border/50 flex-1 min-h-0">
+                <div class="flex items-center justify-between p-2.5">
+                  <span class="text-xs text-text">Entry Fee</span>
+                  <span class="text-xs font-semibold text-heading">$79</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5">
+                  <span class="text-xs text-text">Profit Split</span>
+                  <span class="text-xs font-semibold text-accent">80/20</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5">
+                  <span class="text-xs text-text">Leverage</span>
+                  <span class="text-xs font-semibold text-heading">1:100</span>
+                </div>
+              </div>
+              <div class="mt-3 pt-3 border-t border-border shrink-0">
+                <button class="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-subtle border border-border text-xs font-medium text-text hover:bg-card hover:text-heading hover:border-accent/30 transition-all duration-200">
+                  <i class="ph ph-arrow-right text-sm"></i>
+                  Start Challenge
+                </button>
+              </div>
+            </div>
+
+            <!-- $25K Challenge -->
+            <div class="group xl:col-span-4 rounded-lg bg-card border border-border p-5 flex flex-col hover:border-accent-blue/20 transition-all duration-200">
+              <div class="flex items-start justify-between mb-5 shrink-0">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-accent-blue/10 flex items-center justify-center group-hover:bg-accent-blue/15 transition-colors duration-200">
+                    <i class="ph-bold ph-flag-banner text-lg text-accent-blue"></i>
+                  </div>
+                  <div>
+                    <h2 class="text-sm font-semibold text-heading">
+                      $25K Standard
+                    </h2>
+                    <p class="text-[10px] text-muted">2-Phase · Intermediate</p>
+                  </div>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2 mb-3 shrink-0">
+                <div class="rounded-lg bg-subtle border border-border p-2.5">
+                  <p class="text-[10px] text-muted mb-0.5">Funding</p>
+                  <p class="text-sm font-bold text-heading">$25,000</p>
+                </div>
+                <div class="rounded-lg bg-subtle border border-border p-2.5">
+                  <p class="text-[10px] text-muted mb-0.5">Target</p>
+                  <p class="text-sm font-bold text-heading">10%</p>
+                </div>
+                <div class="rounded-lg bg-subtle border border-border p-2.5">
+                  <p class="text-[10px] text-muted mb-0.5">Max DD</p>
+                  <p class="text-sm font-bold text-negative">10%</p>
+                </div>
+                <div class="rounded-lg bg-subtle border border-border p-2.5">
+                  <p class="text-[10px] text-muted mb-0.5">Daily DD</p>
+                  <p class="text-sm font-bold text-negative">5%</p>
+                </div>
+              </div>
+              <div class="rounded-lg bg-subtle/40 border border-border/50 divide-y divide-border/50 flex-1 min-h-0">
+                <div class="flex items-center justify-between p-2.5">
+                  <span class="text-xs text-text">Entry Fee</span>
+                  <span class="text-xs font-semibold text-heading">$149</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5">
+                  <span class="text-xs text-text">Profit Split</span>
+                  <span class="text-xs font-semibold text-accent">80/20</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5">
+                  <span class="text-xs text-text">Leverage</span>
+                  <span class="text-xs font-semibold text-heading">1:100</span>
+                </div>
+              </div>
+              <div class="mt-3 pt-3 border-t border-border shrink-0">
+                <button class="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-subtle border border-border text-xs font-medium text-text hover:bg-card hover:text-heading hover:border-accent/30 transition-all duration-200">
+                  <i class="ph ph-arrow-right text-sm"></i>
+                  Start Challenge
+                </button>
+              </div>
+            </div>
+
+            <!-- $50K Challenge -->
+            <div class="group sm:col-span-2 xl:col-span-4 rounded-lg bg-card border border-border p-5 flex flex-col hover:border-neon-purple/20 transition-all duration-200">
+              <div class="flex items-start justify-between mb-5 shrink-0">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-neon-purple/10 flex items-center justify-center group-hover:bg-neon-purple/15 transition-colors duration-200">
+                    <i class="ph-bold ph-flag-banner text-lg text-neon-purple"></i>
+                  </div>
+                  <div>
+                    <h2 class="text-sm font-semibold text-heading">$50K Pro</h2>
+                    <p class="text-[10px] text-muted">2-Phase · Advanced</p>
+                  </div>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2 mb-3 shrink-0">
+                <div class="rounded-lg bg-subtle border border-border p-2.5">
+                  <p class="text-[10px] text-muted mb-0.5">Funding</p>
+                  <p class="text-sm font-bold text-heading">$50,000</p>
+                </div>
+                <div class="rounded-lg bg-subtle border border-border p-2.5">
+                  <p class="text-[10px] text-muted mb-0.5">Target</p>
+                  <p class="text-sm font-bold text-heading">10%</p>
+                </div>
+                <div class="rounded-lg bg-subtle border border-border p-2.5">
+                  <p class="text-[10px] text-muted mb-0.5">Max DD</p>
+                  <p class="text-sm font-bold text-negative">8%</p>
+                </div>
+                <div class="rounded-lg bg-subtle border border-border p-2.5">
+                  <p class="text-[10px] text-muted mb-0.5">Daily DD</p>
+                  <p class="text-sm font-bold text-negative">4%</p>
+                </div>
+              </div>
+              <div class="rounded-lg bg-subtle/40 border border-border/50 divide-y divide-border/50 flex-1 min-h-0">
+                <div class="flex items-center justify-between p-2.5">
+                  <span class="text-xs text-text">Entry Fee</span>
+                  <span class="text-xs font-semibold text-heading">$299</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5">
+                  <span class="text-xs text-text">Profit Split</span>
+                  <span class="text-xs font-semibold text-accent">80/20</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5">
+                  <span class="text-xs text-text">Leverage</span>
+                  <span class="text-xs font-semibold text-heading">1:100</span>
+                </div>
+              </div>
+              <div class="mt-3 pt-3 border-t border-border shrink-0">
+                <button class="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-subtle border border-border text-xs font-medium text-text hover:bg-card hover:text-heading hover:border-accent/30 transition-all duration-200">
+                  <i class="ph ph-arrow-right text-sm"></i>
+                  Start Challenge
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ══════════════════════════════════════════════════════════
+             ROW 3: Comparison Table (7) + Rules Summary (5)
+             ══════════════════════════════════════════════════════════ -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+            <!-- Comparison Table (7 cols) -->
+            <div class="group xl:col-span-7 rounded-lg bg-card border border-border p-5 flex flex-col hover:border-accent-blue/20 transition-all duration-200">
+              <div class="flex items-start justify-between mb-5 shrink-0">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-accent-blue/10 flex items-center justify-center group-hover:bg-accent-blue/15 transition-colors duration-200">
+                    <i class="ph-bold ph-table text-lg text-accent-blue"></i>
+                  </div>
+                  <div>
+                    <h2 class="text-base font-semibold text-heading">
+                      Challenge Comparison
+                    </h2>
+                    <p class="text-xs text-muted">
+                      Side-by-side tier breakdown
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="rounded-lg bg-subtle/40 border border-border/50 overflow-hidden flex-1 min-h-0">
+                <div class="overflow-x-auto h-full whitespace-nowrap">
+                  <table class="w-full text-sm">
+                    <thead class="bg-subtle/40 sticky top-0">
+                      <tr class="border-b border-border/50">
+                        <th class="text-left text-[10px] text-muted font-medium uppercase tracking-wide px-4 py-2.5">
+                          Tier
+                        </th>
+                        <th class="text-right text-[10px] text-muted font-medium uppercase tracking-wide px-3 py-2.5">
+                          Funding
+                        </th>
+                        <th class="text-right text-[10px] text-muted font-medium uppercase tracking-wide px-3 py-2.5">
+                          Target
+                        </th>
+                        <th class="text-right text-[10px] text-muted font-medium uppercase tracking-wide px-3 py-2.5 hidden sm:table-cell">
+                          Max DD
+                        </th>
+                        <th class="text-right text-[10px] text-muted font-medium uppercase tracking-wide px-3 py-2.5 hidden md:table-cell">
+                          Daily DD
+                        </th>
+                        <th class="text-right text-[10px] text-muted font-medium uppercase tracking-wide px-4 py-2.5">
+                          Price
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-border/30">
+                      <tr class="hover:bg-card/60 transition-colors duration-150">
+                        <td class="px-4 py-2.5 text-xs font-medium text-heading">
+                          Starter
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-text">
+                          $10,000
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-text">
+                          8%
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-text hidden sm:table-cell">
+                          10%
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-text hidden md:table-cell">
+                          5%
+                        </td>
+                        <td class="px-4 py-2.5 text-right text-xs font-semibold text-heading">
+                          $79
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-card/60 transition-colors duration-150">
+                        <td class="px-4 py-2.5 text-xs font-medium text-heading">
+                          Standard
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-text">
+                          $25,000
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-text">
+                          10%
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-text hidden sm:table-cell">
+                          10%
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-text hidden md:table-cell">
+                          5%
+                        </td>
+                        <td class="px-4 py-2.5 text-right text-xs font-semibold text-heading">
+                          $149
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-card/60 transition-colors duration-150">
+                        <td class="px-4 py-2.5 text-xs font-medium text-heading">
+                          Pro
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-text">
+                          $50,000
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-text">
+                          10%
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-text hidden sm:table-cell">
+                          8%
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-text hidden md:table-cell">
+                          4%
+                        </td>
+                        <td class="px-4 py-2.5 text-right text-xs font-semibold text-heading">
+                          $299
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-card/60 transition-colors duration-150 bg-warn/5">
+                        <td class="px-4 py-2.5">
+                          <div class="flex items-center gap-1.5">
+                            <span class="text-xs font-medium text-heading">Funded</span><span class="inline-flex items-center px-1.5 py-0.5 rounded text-[8px] font-bold uppercase bg-warn/10 text-warn">Popular</span>
+                          </div>
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-text">
+                          $100,000
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-text">
+                          10%
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-text hidden sm:table-cell">
+                          10%
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-text hidden md:table-cell">
+                          5%
+                        </td>
+                        <td class="px-4 py-2.5 text-right text-xs font-semibold text-heading">
+                          $499
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-card/60 transition-colors duration-150">
+                        <td class="px-4 py-2.5 text-xs font-medium text-heading">
+                          Elite
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-text">
+                          $200,000
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-text">
+                          10%
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-text hidden sm:table-cell">
+                          8%
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-text hidden md:table-cell">
+                          4%
+                        </td>
+                        <td class="px-4 py-2.5 text-right text-xs font-semibold text-heading">
+                          $899
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-card/60 transition-colors duration-150">
+                        <td class="px-4 py-2.5 text-xs font-medium text-heading">
+                          Master
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-text">
+                          $300,000
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-text">
+                          10%
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-text hidden sm:table-cell">
+                          6%
+                        </td>
+                        <td class="px-3 py-2.5 text-right text-xs text-text hidden md:table-cell">
+                          3%
+                        </td>
+                        <td class="px-4 py-2.5 text-right text-xs font-semibold text-heading">
+                          $1,499
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="flex items-center justify-between mt-3 pt-3 border-t border-border shrink-0">
+                <span class="text-xs text-muted">6 tiers available</span>
+                <span class="text-xs text-accent-blue font-medium">All 80/20 profit split</span>
+              </div>
+            </div>
+
+            <!-- Rules Summary (5 cols) -->
+            <div class="group xl:col-span-5 rounded-lg bg-card border border-border p-5 flex flex-col hover:border-accent/20 transition-all duration-200">
+              <div class="flex items-start justify-between mb-5 shrink-0">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center group-hover:bg-accent/15 transition-colors duration-200">
+                    <i class="ph-bold ph-clipboard-text text-lg text-accent"></i>
+                  </div>
+                  <div>
+                    <h2 class="text-base font-semibold text-heading">
+                      Challenge Rules
+                    </h2>
+                    <p class="text-xs text-muted">Key requirements to pass</p>
+                  </div>
+                </div>
+              </div>
+              <!-- Rules list -->
+              <div class="space-y-2.5 flex-1 min-h-0">
+                <div class="rounded-lg bg-subtle border border-border p-3">
+                  <div class="flex items-start gap-2.5">
+                    <div class="w-6 h-6 rounded-lg bg-accent/10 flex items-center justify-center shrink-0 mt-0.5">
+                      <i class="ph ph-target text-xs text-accent"></i>
+                    </div>
+                    <div>
+                      <p class="text-xs font-medium text-heading">
+                        Hit profit target
+                      </p>
+                      <p class="text-[10px] text-muted mt-0.5">
+                        Reach the required % profit within the time limit per
+                        phase.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="rounded-lg bg-subtle border border-border p-3">
+                  <div class="flex items-start gap-2.5">
+                    <div class="w-6 h-6 rounded-lg bg-negative/10 flex items-center justify-center shrink-0 mt-0.5">
+                      <i class="ph ph-shield-warning text-xs text-negative"></i>
+                    </div>
+                    <div>
+                      <p class="text-xs font-medium text-heading">
+                        Stay within drawdown limits
+                      </p>
+                      <p class="text-[10px] text-muted mt-0.5">
+                        Never exceed max daily or overall drawdown at any point.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="rounded-lg bg-subtle border border-border p-3">
+                  <div class="flex items-start gap-2.5">
+                    <div class="w-6 h-6 rounded-lg bg-accent-blue/10 flex items-center justify-center shrink-0 mt-0.5">
+                      <i class="ph ph-calendar-check text-xs text-accent-blue"></i>
+                    </div>
+                    <div>
+                      <p class="text-xs font-medium text-heading">
+                        Minimum trading days
+                      </p>
+                      <p class="text-[10px] text-muted mt-0.5">
+                        Trade at least 5 days per phase to demonstrate
+                        consistency.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="rounded-lg bg-subtle border border-border p-3">
+                  <div class="flex items-start gap-2.5">
+                    <div class="w-6 h-6 rounded-lg bg-warn/10 flex items-center justify-center shrink-0 mt-0.5">
+                      <i class="ph ph-prohibit text-xs text-warn"></i>
+                    </div>
+                    <div>
+                      <p class="text-xs font-medium text-heading">
+                        No news trading or martingale
+                      </p>
+                      <p class="text-[10px] text-muted mt-0.5">
+                        Restricted strategies include high-impact news and grid
+                        systems.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="rounded-lg bg-subtle border border-border p-3">
+                  <div class="flex items-start gap-2.5">
+                    <div class="w-6 h-6 rounded-lg bg-neon-purple/10 flex items-center justify-center shrink-0 mt-0.5">
+                      <i class="ph ph-clock text-xs text-neon-purple"></i>
+                    </div>
+                    <div>
+                      <p class="text-xs font-medium text-heading">
+                        Complete within time limit
+                      </p>
+                      <p class="text-[10px] text-muted mt-0.5">
+                        Each phase has a 30-day window. Extensions available for
+                        $49.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="rounded-lg bg-subtle border border-border p-3">
+                  <div class="flex items-start gap-2.5">
+                    <div class="w-6 h-6 rounded-lg bg-accent/10 flex items-center justify-center shrink-0 mt-0.5">
+                      <i class="ph ph-handshake text-xs text-accent"></i>
+                    </div>
+                    <div>
+                      <p class="text-xs font-medium text-heading">
+                        80/20 profit split on funded
+                      </p>
+                      <p class="text-[10px] text-muted mt-0.5">
+                        Keep 80% of profits once funded. Payouts processed
+                        bi-weekly.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between mt-3 pt-3 border-t border-border shrink-0">
+                <span class="text-xs text-muted">6 core rules</span>
+                <a href="#rules-objectives" class="text-xs text-accent hover:text-accent/80 font-medium transition-colors duration-200">View full rules</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ══════════════════════════════════════════════════════════
+             ROW 4: FAQ / Info (5) + CTA Card (7)
+             ══════════════════════════════════════════════════════════ -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+            <!-- FAQ / Info (5 cols) -->
+            <div class="group xl:col-span-5 rounded-lg bg-card border border-border p-5 flex flex-col hover:border-neon-purple/20 transition-all duration-200">
+              <div class="flex items-start justify-between mb-5 shrink-0">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-neon-purple/10 flex items-center justify-center group-hover:bg-neon-purple/15 transition-colors duration-200">
+                    <i class="ph-bold ph-question text-lg text-neon-purple"></i>
+                  </div>
+                  <div>
+                    <h2 class="text-base font-semibold text-heading">
+                      Common Questions
+                    </h2>
+                    <p class="text-xs text-muted">Quick answers</p>
+                  </div>
+                </div>
+              </div>
+              <div class="rounded-lg bg-subtle/40 border border-border/50 divide-y divide-border/50 flex-1 min-h-0">
+                <div class="p-3">
+                  <p class="text-xs font-medium text-heading mb-1">
+                    How long do I have to complete a phase?
+                  </p>
+                  <p class="text-[10px] text-muted">
+                    30 calendar days per phase. Time extensions available.
+                  </p>
+                </div>
+                <div class="p-3">
+                  <p class="text-xs font-medium text-heading mb-1">
+                    Can I hold trades overnight?
+                  </p>
+                  <p class="text-[10px] text-muted">
+                    Yes, overnight and weekend holding is allowed on all
+                    challenges.
+                  </p>
+                </div>
+                <div class="p-3">
+                  <p class="text-xs font-medium text-heading mb-1">
+                    What happens if I fail?
+                  </p>
+                  <p class="text-[10px] text-muted">
+                    You can restart at a discounted rate or try a different
+                    tier.
+                  </p>
+                </div>
+                <div class="p-3">
+                  <p class="text-xs font-medium text-heading mb-1">
+                    When do I get funded?
+                  </p>
+                  <p class="text-[10px] text-muted">
+                    After passing both phases. Funded account setup within 24h.
+                  </p>
+                </div>
+                <div class="p-3">
+                  <p class="text-xs font-medium text-heading mb-1">
+                    Is the fee refundable?
+                  </p>
+                  <p class="text-[10px] text-muted">
+                    Entry fee is refunded with your first funded payout.
+                  </p>
+                </div>
+                <div class="p-3">
+                  <p class="text-xs font-medium text-heading mb-1">
+                    What leverage is available?
+                  </p>
+                  <p class="text-[10px] text-muted">
+                    Up to 1:100 on Forex, 1:20 on Crypto, 1:50 on Indices.
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center justify-between mt-3 pt-3 border-t border-border shrink-0">
+                <span class="text-xs text-muted">6 FAQs</span>
+                <a href="#" class="text-xs text-neon-purple hover:text-neon-purple/80 font-medium transition-colors duration-200">View all FAQs</a>
+              </div>
+            </div>
+
+            <!-- CTA Card (7 cols) -->
+            <div class="group xl:col-span-7 rounded-lg bg-card border border-border p-5 flex flex-col hover:border-accent/20 transition-all duration-200">
+              <div class="flex items-start justify-between mb-5 shrink-0">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center group-hover:bg-accent/15 transition-colors duration-200">
+                    <i class="ph-bold ph-rocket-launch text-lg text-accent"></i>
+                  </div>
+                  <div>
+                    <h2 class="text-base font-semibold text-heading">
+                      Ready to Start?
+                    </h2>
+                    <p class="text-xs text-muted">
+                      Begin your funded trading journey today
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <!-- Benefits grid -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-3 shrink-0">
+                <div class="rounded-lg bg-subtle border border-border p-3 text-center">
+                  <div class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center mx-auto mb-2">
+                    <i class="ph ph-currency-dollar text-sm text-accent"></i>
+                  </div>
+                  <p class="text-[10px] text-muted mb-0.5">Up to</p>
+                  <p class="text-sm font-bold text-heading">$300K</p>
+                </div>
+                <div class="rounded-lg bg-subtle border border-border p-3 text-center">
+                  <div class="w-8 h-8 rounded-lg bg-accent-blue/10 flex items-center justify-center mx-auto mb-2">
+                    <i class="ph ph-chart-pie text-sm text-accent-blue"></i>
+                  </div>
+                  <p class="text-[10px] text-muted mb-0.5">Profit Split</p>
+                  <p class="text-sm font-bold text-heading">80/20</p>
+                </div>
+                <div class="rounded-lg bg-subtle border border-border p-3 text-center">
+                  <div class="w-8 h-8 rounded-lg bg-neon-purple/10 flex items-center justify-center mx-auto mb-2">
+                    <i class="ph ph-lightning text-sm text-neon-purple"></i>
+                  </div>
+                  <p class="text-[10px] text-muted mb-0.5">Setup</p>
+                  <p class="text-sm font-bold text-heading">Instant</p>
+                </div>
+                <div class="rounded-lg bg-subtle border border-border p-3 text-center">
+                  <div class="w-8 h-8 rounded-lg bg-warn/10 flex items-center justify-center mx-auto mb-2">
+                    <i class="ph ph-handshake text-sm text-warn"></i>
+                  </div>
+                  <p class="text-[10px] text-muted mb-0.5">Fee Refund</p>
+                  <p class="text-sm font-bold text-heading">1st Payout</p>
+                </div>
+              </div>
+              <!-- Stats -->
+              <div class="rounded-lg bg-subtle/40 border border-border/50 divide-y divide-border/50 flex-1 min-h-0">
+                <div class="flex items-center justify-between p-2.5">
+                  <span class="text-xs text-text">Active Traders</span>
+                  <span class="text-xs font-semibold text-heading">12,400+</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5">
+                  <span class="text-xs text-text">Total Funded</span>
+                  <span class="text-xs font-semibold text-accent">$84M+</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5">
+                  <span class="text-xs text-text">Avg Pass Rate</span>
+                  <span class="text-xs font-semibold text-heading">68%</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5">
+                  <span class="text-xs text-text">Payouts Processed</span>
+                  <span class="text-xs font-semibold text-accent">$12.4M</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between mt-3 pt-3 border-t border-border shrink-0">
+                <div class="flex items-center gap-1.5">
+                  <i class="ph ph-shield-check text-xs text-accent"></i><span class="text-xs text-muted">Regulated & secure platform</span>
+                </div>
+                <button class="px-5 py-2 rounded-lg bg-accent text-app-bg text-xs font-semibold hover:bg-accent/90 transition-colors duration-200">
+                  Choose a Challenge
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+            <nav id="mobile-bottom-nav" class="fixed bottom-0 left-0 right-0 z-30 bg-card border-t border-border lg:hidden" aria-label="Mobile navigation">
+        <div class="flex items-center justify-around h-16 px-2">
+          <a href="index.html" class="flex flex-col items-center gap-1 px-3 py-1.5 text-muted hover:text-heading transition-colors duration-200">
+            <i class="ph-bold ph-house text-xl"></i>
+            <span class="text-[10px] font-medium">Home</span>
+          </a>
+          <a href="trade-history.html" class="flex flex-col items-center gap-1 px-3 py-1.5 text-muted hover:text-heading transition-colors duration-200">
+            <i class="ph-bold ph-chart-line-up text-xl"></i>
+            <span class="text-[10px] font-medium">Trades</span>
+          </a>
+          <a href="pnl-analytics.html" class="flex flex-col items-center gap-1 px-3 py-1.5 text-muted hover:text-heading transition-colors duration-200">
+            <i class="ph-bold ph-trophy text-xl"></i>
+            <span class="text-[10px] font-medium">Performance</span>
+          </a>
+          <a href="payout-history.html" class="flex flex-col items-center gap-1 px-3 py-1.5 text-muted hover:text-heading transition-colors duration-200">
+            <i class="ph-bold ph-money text-xl"></i>
+            <span class="text-[10px] font-medium">Payouts</span>
+          </a>
+          <button id="mobile-more-btn" class="flex flex-col items-center gap-1 px-3 py-1.5 text-muted hover:text-heading transition-colors duration-200" aria-label="More options">
+            <i class="ph-bold ph-dots-three-outline text-xl"></i>
+            <span class="text-[10px] font-medium">More</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- ── Mobile "More" Bottom Sheet ─────────────────────────────── -->
+      <div id="mobile-bottom-sheet" class="fixed inset-0 z-50 opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden" role="dialog" aria-modal="true" aria-label="More options" aria-hidden="true">
+        <!-- Overlay -->
+        <div class="absolute inset-0 bottom-sheet-overlay" id="bottom-sheet-overlay"></div>
+
+        <!-- Sheet -->
+        <div class="absolute bottom-0 left-0 right-0 bg-card rounded-t-2xl border-t border-border transform translate-y-full transition-transform duration-300 ease-out" id="bottom-sheet-content">
+          <!-- Drag handle -->
+          <div class="flex justify-center pt-3 pb-2">
+            <div class="w-10 h-1 rounded-full bg-border"></div>
+          </div>
+
+          <!-- Sheet menu -->
+          <div class="px-4 pb-6 space-y-1">
+            <p class="text-[10px] font-semibold uppercase tracking-[0.1em] text-muted/50 px-3 py-2">
+              More
+            </p>
+            <a href="my-challenge-status.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text hover:bg-subtle transition-colors duration-200">
+              <i class="ph-bold ph-flag-banner text-lg text-warn"></i>
+              <span class="text-sm font-medium">Challenges</span>
+            </a>
+            <a href="risk-violations.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text hover:bg-subtle transition-colors duration-200">
+              <i class="ph-bold ph-shield-warning text-lg text-negative"></i>
+              <span class="text-sm font-medium">Risk Center</span>
+            </a>
+            <a href="my-tickets.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text hover:bg-subtle transition-colors duration-200">
+              <i class="ph-bold ph-headset text-lg text-accent-blue"></i>
+              <span class="text-sm font-medium">Support</span>
+            </a>
+            <a href="platform-updates.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text hover:bg-subtle transition-colors duration-200">
+              <i class="ph-bold ph-megaphone text-lg text-warn"></i>
+              <span class="text-sm font-medium">Announcements</span>
+            </a>
+            <a href="appearance.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text hover:bg-subtle transition-colors duration-200">
+              <i class="ph-bold ph-gear text-lg text-muted"></i>
+              <span class="text-sm font-medium">Settings</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- /#app -->
+  <script defer="" src="index.js"></script></body>
+</html>

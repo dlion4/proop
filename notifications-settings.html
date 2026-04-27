@@ -1,0 +1,1462 @@
+﻿<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script>
+      (function () {
+        var t = localStorage.getItem("propvault-theme");
+        if (!t) {
+          t = window.matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark";
+        }
+        document.documentElement.classList.remove("light", "dark");
+        document.documentElement.classList.add(t);
+      })();
+    </script>
+
+    <meta name="description" content="PropVault – Notification settings and alert preferences.">
+    <meta name="keywords" content="prop firm, funded trading, notifications, alerts, settings">
+    <meta name="author" content="PropVault">
+    <title>PropVault – Prop Firm & Funded Trading Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link rel="icon" href="assets/images/favicon.ico">
+    <link href="css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="%40phosphor-icons/web%402.1.1/src/index.js"></script>
+  <link href="assets/css/index.css" rel="stylesheet"></head>
+  <body class="bg-app-bg text-text font-['Inter']">
+    <div id="app" class="relative min-h-dvh">
+      <!-- ==================================================================
+         SIDEBAR – Desktop fixed / Mobile off-canvas drawer
+         ================================================================== -->
+<aside id="sidebar" class="fixed top-0 left-0 z-50 h-full bg-card border-r border-border sidebar-transition flex flex-col max-lg:-translate-x-full max-lg:w-[260px] lg:translate-x-0 lg:w-[260px]" role="navigation" aria-label="Main navigation">
+  <!-- ── Brand ────────────────────────────────────────────────────── -->
+  <div class="flex items-center justify-between h-20 px-5 border-b border-border shrink-0">
+    <a href="index.htm" class="flex items-center gap-2.5 overflow-hidden" aria-label="PropVault Home">
+      <img src="assets/images/logo.png" alt="PropVault" class="sidebar-logo-dark">
+      <img src="assets/images/logo2.png" alt="PropVault" class="sidebar-logo-light">
+    </a>
+    <!-- Collapse toggle (desktop only) -->
+    <button id="sidebar-collapse-btn" class="hidden lg:flex items-center justify-center w-8 h-8 rounded-lg text-muted hover:text-heading hover:bg-subtle transition-colors duration-200 shrink-0" aria-label="Toggle sidebar">
+      <i class="ph-bold ph-caret-line-left text-sm transition-transform duration-300"></i>
+    </button>
+  </div>
+
+  <!-- ── Navigation ───────────────────────────────────────────────── -->
+  <nav class="flex-1 overflow-y-auto overflow-x-hidden py-4 px-3 space-y-1" id="sidebar-nav">
+    <!-- ─── CORE ───────────────────────────────────────────────── -->
+    <div class="sidebar-group" data-group="core">
+      <p class="sidebar-section-label px-3 mb-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted/50">
+        Core
+      </p>
+
+      <!-- Dashboard -->
+      <div class="sidebar-menu-item" data-menu="dashboard">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap">
+            <i class="ph-bold ph-squares-four text-lg text-accent"></i>
+          </span>
+          <span class="sidebar-label flex-1 text-left truncate">Dashboard</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <!-- Submenu (accordion in expanded / floating in collapsed) -->
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="index.htm" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Overview</span>
+          </a>
+          <a href="live-stats.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Live Stats</span>
+          </a>
+          <a href="alerts-flags.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Alerts &amp; Flags</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── TRADING ────────────────────────────────────────────── -->
+    <div class="sidebar-group" data-group="trading">
+      <p class="sidebar-section-label px-3 mb-3 mt-6 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted/50">
+        Trading
+      </p>
+
+      <!-- Trading -->
+      <div class="sidebar-menu-item" data-menu="trading">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap"><i class="ph-bold ph-chart-line-up text-lg text-accent-blue"></i></span>
+          <span class="sidebar-label flex-1 text-left truncate">Trading</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="trade-history.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Trade History</span>
+          </a>
+          <a href="positions.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Positions</span>
+          </a>
+          <a href="orders.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Orders</span>
+          </a>
+          <a href="instruments.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Instruments</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Performance -->
+      <div class="sidebar-menu-item" data-menu="performance">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap"><i class="ph-bold ph-trophy text-lg text-neon-purple"></i></span>
+          <span class="sidebar-label flex-1 text-left truncate">Performance</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="pnl-analytics.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">PnL Analytics</span>
+          </a>
+          <a href="win-rate.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Win Rate &amp; Streaks</span>
+          </a>
+          <a href="equity-curve.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Equity Curve</span>
+          </a>
+          <a href="session-breakdown.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Session Breakdown</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── CHALLENGES ─────────────────────────────────────────── -->
+    <div class="sidebar-group" data-group="challenges">
+      <p class="sidebar-section-label px-3 mb-3 mt-6 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted/50">
+        Challenges
+      </p>
+
+      <div class="sidebar-menu-item" data-menu="challenges">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap"><i class="ph-bold ph-flag-banner text-lg text-warn"></i></span>
+          <span class="sidebar-label flex-1 text-left truncate">Challenges</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="available-challenges.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Available Challenges</span>
+          </a>
+          <a href="my-challenge-status.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">My Challenge Status</span>
+          </a>
+          <a href="rules-objectives.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Rules &amp; Objectives</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── FUNDED ACCOUNTS ────────────────────────────────────── -->
+    <div class="sidebar-group" data-group="funded-accounts">
+      <p class="sidebar-section-label px-3 mb-3 mt-6 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted/50">
+        Funded Accounts
+      </p>
+
+      <div class="sidebar-menu-item" data-menu="funded-accounts">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap"><i class="ph-bold ph-wallet text-lg text-accent"></i></span>
+          <span class="sidebar-label flex-1 text-left truncate">Funded Accounts</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="my-funded-accounts.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">My Funded Accounts</span>
+          </a>
+          <a href="account-limits.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Account Limits</span>
+          </a>
+          <a href="scaling-plan.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Scaling Plan</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── RISK & COMPLIANCE ──────────────────────────────────── -->
+    <div class="sidebar-group" data-group="risk-compliance">
+      <p class="sidebar-section-label px-3 mb-3 mt-6 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted/50">
+        Risk &amp; Compliance
+      </p>
+
+      <!-- Risk Center -->
+      <div class="sidebar-menu-item" data-menu="risk-center">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap"><i class="ph-bold ph-shield-warning text-lg text-negative"></i></span>
+          <span class="sidebar-label flex-1 text-left truncate">Risk Center</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="daily-drawdown.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Daily Drawdown</span>
+          </a>
+          <a href="max-drawdown.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Max Drawdown</span>
+          </a>
+          <a href="risk-violations.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Risk Violations</span>
+          </a>
+          <a href="risk-calculator.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Risk Calculator</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- KYC / Verification -->
+      <div class="sidebar-menu-item" data-menu="kyc">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap"><i class="ph-bold ph-identification-card text-lg text-accent-blue"></i></span>
+          <span class="sidebar-label flex-1 text-left truncate">KYC / Verification</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="identity-verification.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Identity Verification</span>
+          </a>
+          <a href="documents.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Documents</span>
+          </a>
+          <a href="verification-status.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Verification Status</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── PAYOUTS ────────────────────────────────────────────── -->
+    <div class="sidebar-group" data-group="payouts">
+      <p class="sidebar-section-label px-3 mb-3 mt-6 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted/50">
+        Payouts
+      </p>
+
+      <div class="sidebar-menu-item" data-menu="payouts">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap"><i class="ph-bold ph-money text-lg text-accent"></i></span>
+          <span class="sidebar-label flex-1 text-left truncate">Payouts</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="request-payout.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Request Payout</span>
+          </a>
+          <a href="payout-history.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Payout History</span>
+          </a>
+          <a href="payment-methods.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Payment Methods</span>
+          </a>
+          <a href="tax-invoice.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Tax / Invoice Details</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── COMMUNITY & SUPPORT ────────────────────────────────── -->
+    <div class="sidebar-group" data-group="community-support">
+      <p class="sidebar-section-label px-3 mb-3 mt-6 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted/50">
+        Community &amp; Support
+      </p>
+
+      <!-- Support -->
+      <div class="sidebar-menu-item" data-menu="support">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap"><i class="ph-bold ph-headset text-lg text-accent-blue"></i></span>
+          <span class="sidebar-label flex-1 text-left truncate">Support</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="create-ticket.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Create Ticket</span>
+          </a>
+          <a href="my-tickets.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">My Tickets</span>
+          </a>
+          <a href="knowledge-base.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Knowledge Base</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Announcements -->
+      <div class="sidebar-menu-item" data-menu="announcements">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap"><i class="ph-bold ph-megaphone text-lg text-warn"></i></span>
+          <span class="sidebar-label flex-1 text-left truncate">Announcements</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="platform-updates.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Platform Updates</span>
+          </a>
+          <a href="maintenance-notices.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Maintenance Notices</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── ADMIN / FIRM (stronger separation) ────────────────── -->
+    <div class="sidebar-group border-t border-border mt-4 pt-4" data-group="admin" data-admin-only="true">
+      <p class="sidebar-section-label px-3 mb-3 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted/50">
+        <span class="inline-flex items-center gap-1.5">
+          Admin / Firm
+          <span class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wide bg-neon-purple/15 text-neon-purple">
+            Admin
+          </span>
+        </span>
+      </p>
+
+      <div class="sidebar-menu-item" data-menu="prop-firm-management">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap"><i class="ph-bold ph-buildings text-lg text-neon-purple"></i></span>
+          <span class="sidebar-label flex-1 text-left truncate">Prop Firm Management</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="traders.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Traders</span>
+          </a>
+          <a href="challenges-setup.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Challenges Setup</span>
+          </a>
+          <a href="rules-engine.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Rules Engine</span>
+          </a>
+          <a href="profit-split.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Profit Split Settings</span>
+          </a>
+          <a href="payout-approvals.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Payout Approvals</span>
+          </a>
+          <a href="integrations.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Integrations</span>
+          </a>
+          <a href="audit-logs.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Audit Logs</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── SETTINGS ──────────────────────────────────────────── -->
+    <div class="sidebar-group" data-group="settings">
+      <p class="sidebar-section-label px-3 mb-3 mt-6 text-[10px] font-semibold uppercase tracking-[0.1em] text-muted/50">
+        Settings
+      </p>
+
+      <div class="sidebar-menu-item" data-menu="settings">
+        <button class="sidebar-menu-btn group flex items-center w-full gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-text hover:bg-subtle hover:text-heading transition-colors duration-200" aria-expanded="false">
+          <span class="menu-icon-wrap"><i class="ph-bold ph-gear text-lg text-muted"></i></span>
+          <span class="sidebar-label flex-1 text-left truncate">Settings</span>
+          <i class="ph-bold ph-caret-down text-xs text-muted sidebar-label transition-transform duration-200 -rotate-90"></i>
+        </button>
+        <div class="sidebar-submenu ml-7 pl-3.5 border-l border-border/50 mt-1 space-y-1">
+          <a href="profile.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Profile</span>
+          </a>
+          <a href="security.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Security</span>
+          </a>
+          <a href="notifications-settings.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Notifications</span>
+          </a>
+          <a href="appearance.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Appearance</span>
+          </a>
+          <a href="language.html" class="sidebar-sub-link flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-muted hover:text-heading hover:bg-subtle transition-colors duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-muted/50 shrink-0"></span>
+            <span class="sidebar-label truncate">Language</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Sidebar Footer ─────────────────────────────────────── -->
+  <div class="shrink-0 border-t border-border px-3 py-3 space-y-2.5">
+    <!-- Account status indicator -->
+    <div class="sidebar-label flex items-center gap-2 px-2">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide status-badge-active">
+        <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+        Active
+      </span>
+      <span class="text-xs text-muted truncate">$50K Challenge</span>
+    </div>
+
+    <!-- User panel with hover -->
+    <div class="sidebar-user-panel flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer">
+      <div class="w-9 h-9 rounded-full flex items-center justify-center shrink-0">
+        <img src="assets/images/author1.jpg" alt="Author" class="w-full h-full rounded-full">
+      </div>
+      <div class="sidebar-label flex-1 min-w-0">
+        <p class="text-sm font-medium text-heading truncate">John Doe</p>
+        <p class="text-[11px] text-muted truncate">Funded Trader</p>
+      </div>
+      <button class="sidebar-label w-8 h-8 rounded-lg flex items-center justify-center text-muted hover:text-negative hover:bg-subtle transition-colors duration-200" aria-label="Logout">
+        <i class="ph-bold ph-sign-out text-base"></i>
+      </button>
+    </div>
+  </div>
+</aside>
+
+<!-- ── Mobile sidebar overlay ─────────────────────────────────── -->
+<div id="sidebar-overlay" class="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden" aria-hidden="true"></div>
+
+
+      <header id="topbar" class="fixed top-0 right-0 z-20 h-16 bg-card/80 backdrop-blur-xl border-b border-border/50 transition-all duration-300 topbar-glass left-0 lg:left-[260px]">
+        <div class="flex items-center justify-between h-full px-4 lg:px-6">
+          <div class="flex items-center gap-3">
+            <button id="mobile-sidebar-toggle" class="lg:hidden flex items-center justify-center w-9 h-9 rounded-xl text-muted hover:text-heading hover:bg-subtle/80 transition-colors duration-200" aria-label="Open sidebar menu">
+              <i class="ph-bold ph-list text-xl"></i>
+            </button>
+
+            <nav aria-label="Breadcrumb" class="hidden sm:flex items-center gap-1.5 text-sm">
+              <span class="text-muted">Settings</span>
+              <span class="text-muted/60">/</span>
+              <span class="text-heading font-medium">Notifications</span>
+            </nav>
+
+            <div id="market-status-badge" class="hidden xl:flex items-center gap-2 ml-3 px-3 py-1.5 rounded-full bg-accent/10 border border-accent/20">
+              <span id="market-status-dot" class="w-2 h-2 rounded-full bg-accent market-dot-pulse"></span>
+              <span id="market-status-text" class="text-xs font-medium text-accent">Market Open</span>
+              <span id="market-session-label" class="text-xs text-muted hidden lg:inline">·</span>
+            </div>
+          </div>
+
+                    <div class="hidden xxl:flex flex-1 max-w-md mx-5">
+            <div class="relative w-full group">
+              <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-muted/70 text-base group-focus-within:text-accent transition-colors duration-200"></i>
+              <input id="topbar-search" type="text" placeholder="Search symbol, trader, ticket..." class="w-full h-10 pl-10 pr-16 rounded-xl bg-subtle/50 border border-border/50 text-sm text-text placeholder:text-muted/50 focus:outline-none focus:border-accent/40 focus:bg-subtle focus:ring-2 focus:ring-accent/10 transition-all duration-200" aria-label="Global search" role="searchbox" autocomplete="off">
+              <!-- Clear button (shown only when input has value) -->
+              <button id="search-clear-btn" class="absolute right-3.5 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-lg bg-muted/15 text-muted hover:bg-muted/30 hover:text-heading flex items-center justify-center cursor-pointer transition-colors duration-150 hidden" aria-label="Clear search">
+                <i class="ph-bold ph-x text-xs"></i>
+              </button>
+              <kbd class="absolute right-3.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-medium text-muted/50 bg-app-bg/60 rounded-md border border-border/50 hidden lg:inline" id="search-kbd">
+                /
+              </kbd>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 lg:gap-3">
+  <!-- ── 1. Notifications ─────────────────────────────────── -->
+  <div class="relative" id="notifications-wrapper">
+    <button id="notifications-btn" class="relative flex items-center justify-center w-10 h-10 rounded-xl bg-subtle border border-border text-muted hover:bg-card hover:text-heading hover:border-accent/30 transition-all duration-200" aria-label="Notifications" aria-expanded="false" aria-haspopup="true">
+      <i class="ph-bold ph-bell text-lg"></i>
+      <!-- Count badge -->
+      <span id="notifications-badge" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-negative text-white text-[10px] font-bold leading-none flex items-center justify-center ring-2 ring-card transition-opacity duration-200">
+        3
+      </span>
+    </button>
+
+    <!-- Notifications dropdown -->
+    <div id="notifications-dropdown" class="absolute -right-30 sm:right-0 top-full mt-2.5 w-62 sm:w-80 bg-card border border-border rounded-xl shadow-lg shadow-black/10 opacity-0 pointer-events-none scale-95 origin-top-right transition-all duration-200 z-50" role="menu">
+      <!-- Header -->
+      <div class="px-4 py-3 border-b border-border flex items-center justify-between">
+        <h3 class="text-sm font-semibold text-heading">Notifications</h3>
+        <button class="text-xs text-accent hover:text-accent/80 font-medium transition-colors duration-200" role="menuitem" tabindex="-1">
+          Mark all read
+        </button>
+      </div>
+
+      <!-- Notification items -->
+      <div class="p-1.5 max-h-72 overflow-y-auto space-y-0.5">
+        <!-- Trade executed -->
+        <div class="flex items-start gap-3 px-3 py-2.5 rounded-lg hover:bg-subtle transition-colors duration-200 cursor-pointer" role="menuitem" tabindex="-1">
+          <div class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center shrink-0">
+            <i class="ph-bold ph-check-circle text-sm text-accent"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm text-heading font-medium">Trade Executed</p>
+            <p class="text-xs text-muted mt-0.5 truncate">
+              EURUSD Buy 1.5 lots filled at 1.0842
+            </p>
+            <p class="text-[11px] text-muted/50 mt-1">2 min ago</p>
+          </div>
+        </div>
+        <!-- Margin warning -->
+        <div class="flex items-start gap-3 px-3 py-2.5 rounded-lg hover:bg-subtle transition-colors duration-200 cursor-pointer" role="menuitem" tabindex="-1">
+          <div class="w-8 h-8 rounded-lg bg-warn/10 flex items-center justify-center shrink-0">
+            <i class="ph-bold ph-warning text-sm text-warn"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm text-heading font-medium">Margin Warning</p>
+            <p class="text-xs text-muted mt-0.5 truncate">
+              Account margin dropped below 150%
+            </p>
+            <p class="text-[11px] text-muted/50 mt-1">15 min ago</p>
+          </div>
+        </div>
+        <!-- Payout processed -->
+        <div class="flex items-start gap-3 px-3 py-2.5 rounded-lg hover:bg-subtle transition-colors duration-200 cursor-pointer" role="menuitem" tabindex="-1">
+          <div class="w-8 h-8 rounded-lg bg-accent-blue/10 flex items-center justify-center shrink-0">
+            <i class="ph-bold ph-money text-sm text-accent-blue"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm text-heading font-medium">Payout Processed</p>
+            <p class="text-xs text-muted mt-0.5 truncate">
+              $2,450.00 withdrawal completed
+            </p>
+            <p class="text-[11px] text-muted/50 mt-1">1 hour ago</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="px-4 py-2.5 border-t border-border">
+        <button class="w-full text-center text-xs font-medium text-accent hover:text-accent/80 transition-colors duration-200" role="menuitem" tabindex="-1">
+          View all notifications
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 2. Quick Actions ─────────────────────────────────── -->
+  <div class="relative" id="quick-actions-wrapper">
+    <button id="quick-actions-btn" class="flex items-center gap-2 h-10 px-3 sm:px-4 rounded-xl bg-subtle border border-border text-text text-sm font-medium hover:bg-card hover:text-heading hover:border-accent/30 transition-all duration-200" aria-expanded="false" aria-haspopup="true">
+      <i class="ph-bold ph-lightning text-base text-accent"></i>
+      <span class="hidden 3xl:block!">Quick Actions</span>
+      <i class="ph-bold ph-caret-down text-xs text-muted hidden sm:block"></i>
+    </button>
+
+    <!-- Quick actions dropdown -->
+    <div id="quick-actions-dropdown" class="absolute right-0 top-full mt-2.5 w-48 sm:w-56 bg-card border border-border rounded-xl shadow-lg shadow-black/10 p-2 opacity-0 pointer-events-none scale-95 origin-top-right transition-all duration-200 z-50" role="menu">
+      <a href="trade-history.html" class="flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200" role="menuitem" tabindex="-1">
+        <div class="w-8 h-8 rounded-lg bg-accent-blue/10 flex items-center justify-center shrink-0">
+          <i class="ph-bold ph-upload-simple text-sm text-accent-blue"></i>
+        </div>
+        Import Trades
+      </a>
+      <a href="request-payout.html" class="flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200" role="menuitem" tabindex="-1">
+        <div class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center shrink-0">
+          <i class="ph-bold ph-money text-sm text-accent"></i>
+        </div>
+        Request Payout
+      </a>
+      <a href="available-challenges.html" class="flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200" role="menuitem" tabindex="-1">
+        <div class="w-8 h-8 rounded-lg bg-neon-purple/10 flex items-center justify-center shrink-0">
+          <i class="ph-bold ph-flag-banner text-sm text-neon-purple"></i>
+        </div>
+        New Challenge
+      </a>
+      <a href="create-ticket.html" class="flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200" role="menuitem" tabindex="-1">
+        <div class="w-8 h-8 rounded-lg bg-warn/10 flex items-center justify-center shrink-0">
+          <i class="ph-bold ph-ticket text-sm text-warn"></i>
+        </div>
+        Open Ticket
+      </a>
+    </div>
+  </div>
+
+  <!-- ── 3. Settings ──────────────────────────────────────── -->
+  <div class="relative" id="settings-wrapper">
+    <button id="settings-btn" class="flex items-center justify-center w-10 h-10 rounded-xl bg-subtle border border-border text-muted hover:bg-card hover:text-heading hover:border-accent/30 transition-all duration-200" aria-label="Settings" aria-expanded="false" aria-haspopup="true">
+      <i class="ph-bold ph-gear text-lg"></i>
+    </button>
+
+    <!-- Settings dropdown -->
+    <div id="settings-dropdown" class="absolute right-0 top-full mt-2.5 w-52 bg-card border border-border rounded-xl shadow-lg shadow-black/10 p-2 opacity-0 pointer-events-none scale-95 origin-top-right transition-all duration-200 z-50" role="menu">
+      <a href="appearance.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200" role="menuitem" tabindex="-1">
+        <i class="ph-bold ph-palette text-base text-neon-purple"></i>
+        Appearance
+      </a>
+      <a href="notifications-settings.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200" role="menuitem" tabindex="-1">
+        <i class="ph-bold ph-bell-ringing text-base text-accent-blue"></i>
+        Notifications
+      </a>
+      <a href="security.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200" role="menuitem" tabindex="-1">
+        <i class="ph-bold ph-shield-check text-base text-accent"></i>
+        Security
+      </a>
+      <a href="language.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200" role="menuitem" tabindex="-1">
+        <i class="ph-bold ph-translate text-base text-warn"></i>
+        Language
+      </a>
+      <!-- Theme toggle row — matches menu item pattern -->
+      <button id="theme-toggle" class="flex items-center justify-between w-full px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[-2px]" role="menuitem" tabindex="-1" aria-label="Toggle dark mode">
+        <!-- Left: icon + label (same gap/size as other items) -->
+        <span class="flex items-center gap-3 pointer-events-none">
+          <i class="ph-bold ph-moon-stars text-base text-muted"></i>
+          <span>Dark Mode</span>
+        </span>
+        <!-- Right: toggle switch -->
+        <span class="relative w-11 h-6 rounded-full bg-border border border-border transition-colors duration-200 shrink-0 pointer-events-none" id="theme-toggle-track">
+          <span class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-heading shadow-sm transition-transform duration-200" id="theme-toggle-knob"></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ── Divider ──────────────────────────────────────────── -->
+  <div class="hidden sm:block w-px h-6 bg-border"></div>
+
+  <!-- ── 4. User Profile ──────────────────────────────────── -->
+  <div class="relative" id="user-menu-wrapper">
+    <button id="user-menu-btn" class="flex items-center gap-2.5 h-10 pl-1 pr-1 sm:pr-3 rounded-full transition-all duration-200 cursor-pointer" aria-expanded="false" aria-haspopup="true">
+      <!-- Avatar -->
+      <span class="w-9 h-9 rounded-full bg-accent/15 flex items-center justify-center text-accent text-xs font-bold ring-2 ring-card">
+        <img src="assets/images/author1.jpg" alt="Author" class="w-full h-full rounded-full">
+      </span>
+      <!-- Name (hidden on mobile) -->
+      <span class="hidden xxl:block text-sm font-medium text-heading">John Doe</span>
+      <i class="ph-bold ph-caret-down text-xs text-muted hidden sm:block"></i>
+    </button>
+
+    <!-- User dropdown -->
+    <div id="user-menu-dropdown" class="absolute right-0 top-full mt-2.5 w-56 bg-card border border-border rounded-xl shadow-lg shadow-black/10 opacity-0 pointer-events-none scale-95 origin-top-right transition-all duration-200 z-50" role="menu">
+      <!-- User info header -->
+      <div class="px-4 py-3.5 border-b border-border">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0">
+            <img src="assets/images/author1.jpg" alt="Author" class="w-full h-full rounded-full">
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-semibold text-heading truncate">John Doe</p>
+            <p class="text-xs text-muted truncate">john@propvault.io</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menu items -->
+      <div class="p-1.5">
+        <a href="profile.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200" role="menuitem" tabindex="-1">
+          <i class="ph-bold ph-user-circle text-base text-muted"></i>
+          My Profile
+        </a>
+        <a href="appearance.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200" role="menuitem" tabindex="-1">
+          <i class="ph-bold ph-gear text-base text-muted"></i>
+          Settings
+        </a>
+        <a href="payment-methods.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-text hover:bg-subtle hover:text-heading transition-colors duration-200" role="menuitem" tabindex="-1">
+          <i class="ph-bold ph-credit-card text-base text-muted"></i>
+          Billing
+        </a>
+      </div>
+
+      <!-- Divider + Logout -->
+      <div class="p-1.5 border-t border-border">
+        <button class="flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm text-negative hover:bg-negative/10 transition-colors duration-200" role="menuitem" tabindex="-1">
+          <i class="ph-bold ph-sign-out text-base"></i>
+          Logout
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+        </div>
+      </header>
+
+      <main id="main-content" class="pt-16 pb-20 lg:pb-0 min-h-dvh transition-all duration-300 lg:ml-[260px]">
+        <div class="p-4 lg:p-6 space-y-4">
+
+          <!-- ══════════════════════════════════════════════════════════
+             PAGE HEADER
+             ══════════════════════════════════════════════════════════ -->
+          <div class="flex flex-wrap sm:items-center sm:justify-between gap-4">
+            <div>
+              <h1 class="text-xl font-bold text-heading">Notifications</h1>
+              <p class="text-sm text-muted mt-0.5">Configure alert channels, frequency, and delivery preferences</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-subtle border border-border text-xs font-medium text-muted hover:text-heading hover:bg-subtle/80 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50">
+                <i class="ph ph-bell-slash text-sm"></i>
+                Mute All
+              </button>
+              <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-accent/10 border border-accent/20 text-xs font-semibold text-accent hover:bg-accent/20 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50">
+                <i class="ph ph-floppy-disk text-sm"></i>
+                Save Changes
+              </button>
+            </div>
+          </div>
+
+          <!-- ══════════════════════════════════════════════════════════
+             ROW 1: Overview (8) + Master Controls (4)
+             ══════════════════════════════════════════════════════════ -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+
+            <!-- ── Notification Overview ──────────────────────────── -->
+            <div class="group xl:col-span-8 rounded-lg bg-card border border-border p-5 flex flex-col hover:border-accent/20 transition-all duration-200">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-5 shrink-0">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center group-hover:bg-accent/15 transition-colors duration-200">
+                    <i class="ph-bold ph-bell-ringing text-sm text-accent"></i>
+                  </div>
+                  <div>
+                    <h2 class="text-base font-semibold text-heading">Notification Overview</h2>
+                    <p class="text-xs text-muted">Activity summary for your alerts</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent/10 border border-accent/20 text-[10px] font-medium text-accent">
+                  <i class="ph ph-check-circle text-[8px]"></i>
+                  3 Channels Active
+                </span>
+              </div>
+
+              <div class="flex-1">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-3">
+                  <div class="rounded-lg bg-subtle/50 px-3 py-2.5">
+                    <p class="text-[10px] font-medium uppercase tracking-wide text-muted mb-1">Total Sent</p>
+                    <p class="text-lg font-bold text-heading">1,247</p>
+                    <p class="text-[10px] text-muted mt-0.5">Last 30 days</p>
+                  </div>
+                  <div class="rounded-lg bg-subtle/50 px-3 py-2.5">
+                    <p class="text-[10px] font-medium uppercase tracking-wide text-muted mb-1">Unread</p>
+                    <p class="text-lg font-bold text-warn">8</p>
+                    <p class="text-[10px] text-muted mt-0.5">Pending review</p>
+                  </div>
+                  <div class="rounded-lg bg-subtle/50 px-3 py-2.5">
+                    <p class="text-[10px] font-medium uppercase tracking-wide text-muted mb-1">Delivery Rate</p>
+                    <p class="text-lg font-bold text-accent">99.4%</p>
+                    <p class="text-[10px] text-muted mt-0.5">Across all channels</p>
+                  </div>
+                  <div class="rounded-lg bg-subtle/50 px-3 py-2.5">
+                    <p class="text-[10px] font-medium uppercase tracking-wide text-muted mb-1">Failed</p>
+                    <p class="text-lg font-bold text-negative">7</p>
+                    <p class="text-[10px] text-muted mt-0.5">Last 30 days</p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
+                  <div class="rounded-lg border border-border px-3 py-2.5 flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center shrink-0">
+                      <i class="ph ph-envelope text-sm text-accent"></i>
+                    </div>
+                    <div>
+                      <p class="text-xs font-semibold text-heading">842</p>
+                      <p class="text-[10px] text-muted">Emails Sent</p>
+                    </div>
+                  </div>
+                  <div class="rounded-lg border border-border px-3 py-2.5 flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-accent-blue/10 flex items-center justify-center shrink-0">
+                      <i class="ph ph-app-window text-sm text-accent-blue"></i>
+                    </div>
+                    <div>
+                      <p class="text-xs font-semibold text-heading">318</p>
+                      <p class="text-[10px] text-muted">In-App Alerts</p>
+                    </div>
+                  </div>
+                  <div class="rounded-lg border border-border px-3 py-2.5 flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-neon-purple/10 flex items-center justify-center shrink-0">
+                      <i class="ph ph-device-mobile text-sm text-neon-purple"></i>
+                    </div>
+                    <div>
+                      <p class="text-xs font-semibold text-heading">87</p>
+                      <p class="text-[10px] text-muted">Push Notifications</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Channel Distribution -->
+                <div class="rounded-lg border border-border px-3 py-2.5">
+                  <p class="text-[10px] font-medium uppercase tracking-wide text-muted mb-2">Notifications by Type (30d)</p>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-accent shrink-0"></span>
+                      <div>
+                        <p class="text-xs font-semibold text-heading">487</p>
+                        <p class="text-[10px] text-muted">Trade Alerts</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-accent-blue shrink-0"></span>
+                      <div>
+                        <p class="text-xs font-semibold text-heading">312</p>
+                        <p class="text-[10px] text-muted">Payout Updates</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-negative shrink-0"></span>
+                      <div>
+                        <p class="text-xs font-semibold text-heading">198</p>
+                        <p class="text-[10px] text-muted">Security Alerts</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-neon-purple shrink-0"></span>
+                      <div>
+                        <p class="text-xs font-semibold text-heading">250</p>
+                        <p class="text-[10px] text-muted">System Updates</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ── Master Controls ────────────────────────────────── -->
+            <div class="group xl:col-span-4 rounded-lg bg-card border border-border p-5 flex flex-col hover:border-accent/20 transition-all duration-200">
+              <div class="flex items-center gap-3 mb-5 shrink-0">
+                <div class="w-8 h-8 rounded-lg bg-warn/10 flex items-center justify-center group-hover:bg-warn/15 transition-colors duration-200">
+                  <i class="ph-bold ph-sliders text-sm text-warn"></i>
+                </div>
+                <div>
+                  <h2 class="text-base font-semibold text-heading">Master Controls</h2>
+                  <p class="text-xs text-muted">Global notification settings</p>
+                </div>
+              </div>
+
+              <div class="flex-1 space-y-2">
+                <div class="rounded-lg border border-accent/20 bg-accent/5 px-3 py-2.5 flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <i class="ph ph-bell text-sm text-accent"></i>
+                    <div>
+                      <p class="text-xs font-semibold text-heading">All Notifications</p>
+                      <p class="text-[10px] text-muted">Master on/off switch</p>
+                    </div>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" aria-label="Toggle all notifications" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-card">
+                    <span class="pointer-events-none inline-block h-3.5 w-3.5 translate-x-[18px] rounded-full bg-white transition-transform duration-200"></span>
+                  </button>
+                </div>
+
+                <div class="rounded-lg border border-border px-3 py-2.5 flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <i class="ph ph-moon text-sm text-neon-purple"></i>
+                    <div>
+                      <p class="text-xs font-semibold text-heading">Quiet Hours</p>
+                      <p class="text-[10px] text-muted">22:00 – 07:00 UTC</p>
+                    </div>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" aria-label="Toggle quiet hours" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-card">
+                    <span class="pointer-events-none inline-block h-3.5 w-3.5 translate-x-[18px] rounded-full bg-white transition-transform duration-200"></span>
+                  </button>
+                </div>
+
+                <div class="rounded-lg border border-border px-3 py-2.5 flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <i class="ph ph-bell-slash text-sm text-muted"></i>
+                    <div>
+                      <p class="text-xs font-semibold text-heading">Do Not Disturb</p>
+                      <p class="text-[10px] text-muted">Mute non-critical alerts</p>
+                    </div>
+                  </div>
+                  <button type="button" role="switch" aria-checked="false" aria-label="Toggle do not disturb" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-border transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-card">
+                    <span class="pointer-events-none inline-block h-3.5 w-3.5 translate-x-[2px] rounded-full bg-white transition-transform duration-200"></span>
+                  </button>
+                </div>
+
+                <div class="rounded-lg border border-border px-3 py-2.5 flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <i class="ph ph-megaphone text-sm text-warn"></i>
+                    <div>
+                      <p class="text-xs font-semibold text-heading">Marketing Emails</p>
+                      <p class="text-[10px] text-muted">Promotions & updates</p>
+                    </div>
+                  </div>
+                  <button type="button" role="switch" aria-checked="false" aria-label="Toggle marketing emails" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-border transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-card">
+                    <span class="pointer-events-none inline-block h-3.5 w-3.5 translate-x-[2px] rounded-full bg-white transition-transform duration-200"></span>
+                  </button>
+                </div>
+
+                <div class="rounded-lg border border-border px-3 py-2.5 flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <i class="ph ph-speaker-high text-sm text-accent-blue"></i>
+                    <div>
+                      <p class="text-xs font-semibold text-heading">Sound Alerts</p>
+                      <p class="text-[10px] text-muted">In-app notification sounds</p>
+                    </div>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" aria-label="Toggle sound alerts" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-card">
+                    <span class="pointer-events-none inline-block h-3.5 w-3.5 translate-x-[18px] rounded-full bg-white transition-transform duration-200"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ══════════════════════════════════════════════════════════
+             ROW 2: Email (6) + In-App (6)
+             ══════════════════════════════════════════════════════════ -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4">
+
+            <!-- ── Email Notifications ─────────────────────────────── -->
+            <div class="group lg:col-span-6 rounded-lg bg-card border border-border p-5 flex flex-col hover:border-accent/20 transition-all duration-200">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-5 shrink-0">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center group-hover:bg-accent/15 transition-colors duration-200">
+                    <i class="ph-bold ph-envelope text-sm text-accent"></i>
+                  </div>
+                  <div>
+                    <h2 class="text-base font-semibold text-heading">Email Notifications</h2>
+                    <p class="text-xs text-muted">Alerts sent to your inbox</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-accent/10 border border-accent/20 text-[10px] font-medium text-accent">4 Active</span>
+              </div>
+
+              <div class="flex-1 space-y-2">
+                <div class="rounded-lg border border-border px-3 py-2.5 flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <i class="ph ph-chart-line-up text-sm text-accent"></i>
+                    <div>
+                      <p class="text-xs font-semibold text-heading">Trade Alerts</p>
+                      <p class="text-[10px] text-muted">Position open, close, and modification</p>
+                    </div>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" aria-label="Toggle email trade alerts" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-card">
+                    <span class="pointer-events-none inline-block h-3.5 w-3.5 translate-x-[18px] rounded-full bg-white transition-transform duration-200"></span>
+                  </button>
+                </div>
+
+                <div class="rounded-lg border border-border px-3 py-2.5 flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <i class="ph ph-currency-dollar text-sm text-accent-blue"></i>
+                    <div>
+                      <p class="text-xs font-semibold text-heading">Payout Updates</p>
+                      <p class="text-[10px] text-muted">Withdrawal requests and approvals</p>
+                    </div>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" aria-label="Toggle email payout updates" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-card">
+                    <span class="pointer-events-none inline-block h-3.5 w-3.5 translate-x-[18px] rounded-full bg-white transition-transform duration-200"></span>
+                  </button>
+                </div>
+
+                <div class="rounded-lg border border-border px-3 py-2.5 flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <i class="ph ph-shield-warning text-sm text-negative"></i>
+                    <div>
+                      <p class="text-xs font-semibold text-heading">Security Alerts</p>
+                      <p class="text-[10px] text-muted">Login attempts and account changes</p>
+                    </div>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" aria-label="Toggle email security alerts" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-card">
+                    <span class="pointer-events-none inline-block h-3.5 w-3.5 translate-x-[18px] rounded-full bg-white transition-transform duration-200"></span>
+                  </button>
+                </div>
+
+                <div class="rounded-lg border border-border px-3 py-2.5 flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <i class="ph ph-gear text-sm text-neon-purple"></i>
+                    <div>
+                      <p class="text-xs font-semibold text-heading">System Updates</p>
+                      <p class="text-[10px] text-muted">Maintenance and platform changes</p>
+                    </div>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" aria-label="Toggle email system updates" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-card">
+                    <span class="pointer-events-none inline-block h-3.5 w-3.5 translate-x-[18px] rounded-full bg-white transition-transform duration-200"></span>
+                  </button>
+                </div>
+
+                <div class="rounded-lg bg-subtle/50 px-3 py-2.5 flex items-center gap-3 mt-auto">
+                  <i class="ph ph-info text-sm text-muted shrink-0"></i>
+                  <p class="text-[10px] text-muted">Emails sent to <span class="text-heading font-medium">john.doe@propvault.io</span>. Update in <span class="text-accent font-medium">Profile</span> settings.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- ── In-App Notifications ────────────────────────────── -->
+            <div class="group lg:col-span-6 rounded-lg bg-card border border-border p-5 flex flex-col hover:border-accent/20 transition-all duration-200">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-5 shrink-0">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-lg bg-accent-blue/10 flex items-center justify-center group-hover:bg-accent-blue/15 transition-colors duration-200">
+                    <i class="ph-bold ph-app-window text-sm text-accent-blue"></i>
+                  </div>
+                  <div>
+                    <h2 class="text-base font-semibold text-heading">In-App Notifications</h2>
+                    <p class="text-xs text-muted">Dashboard banners and toasts</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-accent/10 border border-accent/20 text-[10px] font-medium text-accent">5 Active</span>
+              </div>
+
+              <div class="flex-1 space-y-2">
+                <div class="rounded-lg border border-border px-3 py-2.5 flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <i class="ph ph-layout text-sm text-accent"></i>
+                    <div>
+                      <p class="text-xs font-semibold text-heading">Dashboard Alerts</p>
+                      <p class="text-[10px] text-muted">Top banner notifications</p>
+                    </div>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" aria-label="Toggle in-app dashboard alerts" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-card">
+                    <span class="pointer-events-none inline-block h-3.5 w-3.5 translate-x-[18px] rounded-full bg-white transition-transform duration-200"></span>
+                  </button>
+                </div>
+
+                <div class="rounded-lg border border-border px-3 py-2.5 flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <i class="ph ph-warning text-sm text-warn"></i>
+                    <div>
+                      <p class="text-xs font-semibold text-heading">Risk Warnings</p>
+                      <p class="text-[10px] text-muted">Drawdown and breach alerts</p>
+                    </div>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" aria-label="Toggle in-app risk warnings" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-card">
+                    <span class="pointer-events-none inline-block h-3.5 w-3.5 translate-x-[18px] rounded-full bg-white transition-transform duration-200"></span>
+                  </button>
+                </div>
+
+                <div class="rounded-lg border border-border px-3 py-2.5 flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <i class="ph ph-flag-checkered text-sm text-neon-purple"></i>
+                    <div>
+                      <p class="text-xs font-semibold text-heading">Challenge Updates</p>
+                      <p class="text-[10px] text-muted">Phase progress and results</p>
+                    </div>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" aria-label="Toggle in-app challenge updates" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-card">
+                    <span class="pointer-events-none inline-block h-3.5 w-3.5 translate-x-[18px] rounded-full bg-white transition-transform duration-200"></span>
+                  </button>
+                </div>
+
+                <div class="rounded-lg border border-border px-3 py-2.5 flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <i class="ph ph-hand-coins text-sm text-accent-blue"></i>
+                    <div>
+                      <p class="text-xs font-semibold text-heading">Payout Confirmations</p>
+                      <p class="text-[10px] text-muted">Approval and transfer updates</p>
+                    </div>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" aria-label="Toggle in-app payout confirmations" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-card">
+                    <span class="pointer-events-none inline-block h-3.5 w-3.5 translate-x-[18px] rounded-full bg-white transition-transform duration-200"></span>
+                  </button>
+                </div>
+
+                <div class="rounded-lg border border-border px-3 py-2.5 flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <i class="ph ph-wrench text-sm text-muted"></i>
+                    <div>
+                      <p class="text-xs font-semibold text-heading">Maintenance Notices</p>
+                      <p class="text-[10px] text-muted">Scheduled downtime alerts</p>
+                    </div>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" aria-label="Toggle in-app maintenance notices" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-card">
+                    <span class="pointer-events-none inline-block h-3.5 w-3.5 translate-x-[18px] rounded-full bg-white transition-transform duration-200"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ══════════════════════════════════════════════════════════
+             ROW 3: Push (6) + Preferences (6)
+             ══════════════════════════════════════════════════════════ -->
+          <div class="grid grid-cols-1  md:grid-cols-12 gap-4">
+
+            <!-- ── Push Notifications ──────────────────────────────── -->
+            <div class="group md:col-span-6 rounded-lg bg-card border border-border p-5 flex flex-col hover:border-accent/20 transition-all duration-200">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-5 shrink-0">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-lg bg-neon-purple/10 flex items-center justify-center group-hover:bg-neon-purple/15 transition-colors duration-200">
+                    <i class="ph-bold ph-device-mobile text-sm text-neon-purple"></i>
+                  </div>
+                  <div>
+                    <h2 class="text-base font-semibold text-heading">Push Notifications</h2>
+                    <p class="text-xs text-muted">Mobile and browser push alerts</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-accent/10 border border-accent/20 text-[10px] font-medium text-accent">Enabled</span>
+              </div>
+
+              <div class="flex-1 space-y-2">
+                <div class="rounded-lg border border-border px-3 py-2.5 flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <i class="ph ph-device-mobile text-sm text-neon-purple"></i>
+                    <div>
+                      <p class="text-xs font-semibold text-heading">Mobile Push</p>
+                      <p class="text-[10px] text-muted">iOS and Android app alerts</p>
+                    </div>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" aria-label="Toggle mobile push" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-accent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-card">
+                    <span class="pointer-events-none inline-block h-3.5 w-3.5 translate-x-[18px] rounded-full bg-white transition-transform duration-200"></span>
+                  </button>
+                </div>
+
+                <div class="rounded-lg border border-border px-3 py-2.5 flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <i class="ph ph-globe text-sm text-accent-blue"></i>
+                    <div>
+                      <p class="text-xs font-semibold text-heading">Browser Push</p>
+                      <p class="text-[10px] text-muted">Desktop browser notifications</p>
+                    </div>
+                  </div>
+                  <button type="button" role="switch" aria-checked="false" aria-label="Toggle browser push" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-border transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-card">
+                    <span class="pointer-events-none inline-block h-3.5 w-3.5 translate-x-[2px] rounded-full bg-white transition-transform duration-200"></span>
+                  </button>
+                </div>
+
+                <div class="rounded-lg border border-border px-3 py-2.5 flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <i class="ph ph-chat-dots text-sm text-warn"></i>
+                    <div>
+                      <p class="text-xs font-semibold text-heading">SMS Fallback</p>
+                      <p class="text-[10px] text-muted">Text messages for critical alerts</p>
+                    </div>
+                  </div>
+                  <button type="button" role="switch" aria-checked="false" aria-label="Toggle SMS fallback" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-border transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-card">
+                    <span class="pointer-events-none inline-block h-3.5 w-3.5 translate-x-[2px] rounded-full bg-white transition-transform duration-200"></span>
+                  </button>
+                </div>
+
+                <!-- Push Summary -->
+                <div class="rounded-lg bg-subtle/50 px-3 py-2.5">
+                  <p class="text-[10px] font-medium uppercase tracking-wide text-muted mb-2">Registered Devices</p>
+                  <div class="space-y-1.5">
+                    <div class="flex items-center justify-between text-[10px]">
+                      <span class="text-muted flex items-center gap-1.5"><i class="ph ph-device-mobile text-xs"></i> iPhone 15 Pro</span>
+                      <span class="font-semibold text-accent">Connected</span>
+                    </div>
+                    <div class="flex items-center justify-between text-[10px]">
+                      <span class="text-muted flex items-center gap-1.5"><i class="ph ph-desktop text-xs"></i> Chrome · Windows</span>
+                      <span class="font-semibold text-muted">Not registered</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ── Notification Preferences ────────────────────────── -->
+            <div class="group md:col-span-6 rounded-lg bg-card border border-border p-5 flex flex-col hover:border-accent/20 transition-all duration-200">
+              <div class="flex items-center gap-3 mb-5 shrink-0">
+                <div class="w-8 h-8 rounded-lg bg-accent-blue/10 flex items-center justify-center group-hover:bg-accent-blue/15 transition-colors duration-200">
+                  <i class="ph-bold ph-funnel-simple text-sm text-accent-blue"></i>
+                </div>
+                <div>
+                  <h2 class="text-base font-semibold text-heading">Delivery Preferences</h2>
+                  <p class="text-xs text-muted">Frequency and priority settings</p>
+                </div>
+              </div>
+
+              <div class="flex-1 space-y-3">
+                <div>
+                  <label for="notif-freq" class="block text-[10px] font-medium uppercase tracking-wide text-muted mb-1.5">Email Digest Frequency</label>
+                  <select id="notif-freq" class="w-full px-3 py-2 rounded-lg bg-subtle border border-border text-xs text-text focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent/30 transition-all duration-200 appearance-none">
+                    <option>Instant (real-time)</option>
+                    <option>Daily digest</option>
+                    <option>Weekly summary</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="notif-priority" class="block text-[10px] font-medium uppercase tracking-wide text-muted mb-1.5">Minimum Priority Level</label>
+                  <select id="notif-priority" class="w-full px-3 py-2 rounded-lg bg-subtle border border-border text-xs text-text focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent/30 transition-all duration-200 appearance-none">
+                    <option>All notifications</option>
+                    <option>Medium and above</option>
+                    <option>High priority only</option>
+                    <option>Critical only</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="notif-group" class="block text-[10px] font-medium uppercase tracking-wide text-muted mb-1.5">Grouping</label>
+                  <select id="notif-group" class="w-full px-3 py-2 rounded-lg bg-subtle border border-border text-xs text-text focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent/30 transition-all duration-200 appearance-none">
+                    <option>Group by type</option>
+                    <option>Group by channel</option>
+                    <option>No grouping</option>
+                  </select>
+                </div>
+
+                <!-- Summary -->
+                <div class="rounded-lg border border-border px-3 py-2.5">
+                  <p class="text-[10px] font-medium uppercase tracking-wide text-muted mb-2">Current Configuration</p>
+                  <div class="space-y-1.5">
+                    <div class="flex items-center justify-between text-[10px]">
+                      <span class="text-muted">Delivery mode</span>
+                      <span class="font-semibold text-heading">Instant</span>
+                    </div>
+                    <div class="flex items-center justify-between text-[10px]">
+                      <span class="text-muted">Priority filter</span>
+                      <span class="font-semibold text-heading">All notifications</span>
+                    </div>
+                    <div class="flex items-center justify-between text-[10px]">
+                      <span class="text-muted">Grouping</span>
+                      <span class="font-semibold text-heading">By type</span>
+                    </div>
+                    <div class="flex items-center justify-between text-[10px]">
+                      <span class="text-muted">Quiet hours</span>
+                      <span class="font-semibold text-heading">22:00 – 07:00 UTC</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ══════════════════════════════════════════════════════════
+             ROW 4: Notification History (12)
+             ══════════════════════════════════════════════════════════ -->
+          <div class="group rounded-lg bg-card border border-border p-5 hover:border-accent/20 transition-all duration-200">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5 shrink-0">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-warn/10 flex items-center justify-center group-hover:bg-warn/15 transition-colors duration-200">
+                  <i class="ph-bold ph-clock-counter-clockwise text-sm text-warn"></i>
+                </div>
+                <div>
+                  <h2 class="text-base font-semibold text-heading">Notification History</h2>
+                  <p class="text-xs text-muted">Recent delivery log</p>
+                </div>
+              </div>
+              <p class="text-[10px] text-muted">Showing last 8 notifications</p>
+            </div>
+
+            <!-- Desktop Table -->
+            <div class="hidden md:block">
+              <div class="rounded-lg border border-border overflow-hidden">
+                <table class="w-full text-xs">
+                  <thead class="bg-subtle/40 sticky top-0">
+                    <tr>
+                      <th class="text-left px-3 py-2.5 text-[10px] font-medium uppercase tracking-wide text-muted">Date</th>
+                      <th class="text-left px-3 py-2.5 text-[10px] font-medium uppercase tracking-wide text-muted">Notification</th>
+                      <th class="text-left px-3 py-2.5 text-[10px] font-medium uppercase tracking-wide text-muted">Type</th>
+                      <th class="text-left px-3 py-2.5 text-[10px] font-medium uppercase tracking-wide text-muted">Channel</th>
+                      <th class="text-left px-3 py-2.5 text-[10px] font-medium uppercase tracking-wide text-muted">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-border/50">
+                    <tr class="hover:bg-subtle/50 transition-colors duration-150">
+                      <td class="px-3 py-3 text-muted whitespace-nowrap">Apr 08, 14:32</td>
+                      <td class="px-3 py-3 text-heading font-medium">Trade closed: EURUSD +$240</td>
+                      <td class="px-3 py-3 text-text">Trade Alert</td>
+                      <td class="px-3 py-3 text-text">Email + App</td>
+                      <td class="px-3 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded-full bg-accent/10 border border-accent/20 text-[10px] font-medium text-accent">Delivered</span></td>
+                    </tr>
+                    <tr class="hover:bg-subtle/50 transition-colors duration-150">
+                      <td class="px-3 py-3 text-muted whitespace-nowrap">Apr 08, 12:18</td>
+                      <td class="px-3 py-3 text-heading font-medium">Payout approved: $4,200</td>
+                      <td class="px-3 py-3 text-text">Payout</td>
+                      <td class="px-3 py-3 text-text">Email</td>
+                      <td class="px-3 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded-full bg-accent/10 border border-accent/20 text-[10px] font-medium text-accent">Delivered</span></td>
+                    </tr>
+                    <tr class="hover:bg-subtle/50 transition-colors duration-150">
+                      <td class="px-3 py-3 text-muted whitespace-nowrap">Apr 08, 09:14</td>
+                      <td class="px-3 py-3 text-heading font-medium">New login from Chrome · Windows</td>
+                      <td class="px-3 py-3 text-text">Security</td>
+                      <td class="px-3 py-3 text-text">Email + Push</td>
+                      <td class="px-3 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded-full bg-accent/10 border border-accent/20 text-[10px] font-medium text-accent">Delivered</span></td>
+                    </tr>
+                    <tr class="hover:bg-subtle/50 transition-colors duration-150">
+                      <td class="px-3 py-3 text-muted whitespace-nowrap">Apr 07, 22:30</td>
+                      <td class="px-3 py-3 text-heading font-medium">Drawdown warning: 3.8% daily</td>
+                      <td class="px-3 py-3 text-text">Risk Warning</td>
+                      <td class="px-3 py-3 text-text">App + Push</td>
+                      <td class="px-3 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded-full bg-accent/10 border border-accent/20 text-[10px] font-medium text-accent">Delivered</span></td>
+                    </tr>
+                    <tr class="hover:bg-subtle/50 transition-colors duration-150">
+                      <td class="px-3 py-3 text-muted whitespace-nowrap">Apr 07, 18:15</td>
+                      <td class="px-3 py-3 text-heading font-medium">Challenge Phase 1 — 68% complete</td>
+                      <td class="px-3 py-3 text-text">Challenge</td>
+                      <td class="px-3 py-3 text-text">App</td>
+                      <td class="px-3 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded-full bg-accent/10 border border-accent/20 text-[10px] font-medium text-accent">Delivered</span></td>
+                    </tr>
+                    <tr class="hover:bg-subtle/50 transition-colors duration-150">
+                      <td class="px-3 py-3 text-muted whitespace-nowrap">Apr 07, 14:00</td>
+                      <td class="px-3 py-3 text-heading font-medium">Scheduled maintenance Apr 12</td>
+                      <td class="px-3 py-3 text-text">System</td>
+                      <td class="px-3 py-3 text-text">Email</td>
+                      <td class="px-3 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded-full bg-accent/10 border border-accent/20 text-[10px] font-medium text-accent">Delivered</span></td>
+                    </tr>
+                    <tr class="hover:bg-subtle/50 transition-colors duration-150">
+                      <td class="px-3 py-3 text-muted whitespace-nowrap">Apr 06, 23:45</td>
+                      <td class="px-3 py-3 text-heading font-medium">Daily digest — 12 trade alerts</td>
+                      <td class="px-3 py-3 text-text">Digest</td>
+                      <td class="px-3 py-3 text-text">Email</td>
+                      <td class="px-3 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded-full bg-negative/10 border border-negative/20 text-[10px] font-medium text-negative">Failed</span></td>
+                    </tr>
+                    <tr class="hover:bg-subtle/50 transition-colors duration-150">
+                      <td class="px-3 py-3 text-muted whitespace-nowrap">Apr 05, 03:47</td>
+                      <td class="px-3 py-3 text-heading font-medium">Suspicious login blocked</td>
+                      <td class="px-3 py-3 text-text">Security</td>
+                      <td class="px-3 py-3 text-text">Email + Push</td>
+                      <td class="px-3 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded-full bg-accent/10 border border-accent/20 text-[10px] font-medium text-accent">Delivered</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Mobile Cards -->
+            <div class="space-y-2 md:hidden">
+              <div class="rounded-lg border border-border px-3 py-2.5 hover:bg-subtle/50 transition-colors duration-150">
+                <div class="flex items-center justify-between mb-1.5">
+                  <p class="text-xs font-semibold text-heading">Trade closed: EURUSD +$240</p>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-accent/10 border border-accent/20 text-[10px] font-medium text-accent">Delivered</span>
+                </div>
+                <div class="flex items-center gap-3 text-[10px] text-muted">
+                  <span>14:32</span>
+                  <span>Trade Alert</span>
+                  <span>Email + App</span>
+                </div>
+              </div>
+              <div class="rounded-lg border border-border px-3 py-2.5 hover:bg-subtle/50 transition-colors duration-150">
+                <div class="flex items-center justify-between mb-1.5">
+                  <p class="text-xs font-semibold text-heading">Payout approved: $4,200</p>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-accent/10 border border-accent/20 text-[10px] font-medium text-accent">Delivered</span>
+                </div>
+                <div class="flex items-center gap-3 text-[10px] text-muted">
+                  <span>12:18</span>
+                  <span>Payout</span>
+                  <span>Email</span>
+                </div>
+              </div>
+              <div class="rounded-lg border border-border px-3 py-2.5 hover:bg-subtle/50 transition-colors duration-150">
+                <div class="flex items-center justify-between mb-1.5">
+                  <p class="text-xs font-semibold text-heading">New login from Chrome</p>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-accent/10 border border-accent/20 text-[10px] font-medium text-accent">Delivered</span>
+                </div>
+                <div class="flex items-center gap-3 text-[10px] text-muted">
+                  <span>09:14</span>
+                  <span>Security</span>
+                  <span>Email + Push</span>
+                </div>
+              </div>
+              <div class="rounded-lg border border-border px-3 py-2.5 hover:bg-subtle/50 transition-colors duration-150">
+                <div class="flex items-center justify-between mb-1.5">
+                  <p class="text-xs font-semibold text-heading">Drawdown warning: 3.8%</p>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-accent/10 border border-accent/20 text-[10px] font-medium text-accent">Delivered</span>
+                </div>
+                <div class="flex items-center gap-3 text-[10px] text-muted">
+                  <span>Apr 07</span>
+                  <span>Risk Warning</span>
+                  <span>App + Push</span>
+                </div>
+              </div>
+              <div class="rounded-lg border border-border px-3 py-2.5 hover:bg-subtle/50 transition-colors duration-150">
+                <div class="flex items-center justify-between mb-1.5">
+                  <p class="text-xs font-semibold text-heading">Daily digest — 12 alerts</p>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-negative/10 border border-negative/20 text-[10px] font-medium text-negative">Failed</span>
+                </div>
+                <div class="flex items-center gap-3 text-[10px] text-muted">
+                  <span>Apr 06</span>
+                  <span>Digest</span>
+                  <span>Email</span>
+                </div>
+              </div>
+              <div class="rounded-lg border border-border px-3 py-2.5 hover:bg-subtle/50 transition-colors duration-150">
+                <div class="flex items-center justify-between mb-1.5">
+                  <p class="text-xs font-semibold text-heading">Suspicious login blocked</p>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-accent/10 border border-accent/20 text-[10px] font-medium text-accent">Delivered</span>
+                </div>
+                <div class="flex items-center gap-3 text-[10px] text-muted">
+                  <span>Apr 05</span>
+                  <span>Security</span>
+                  <span>Email + Push</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+      <nav id="mobile-bottom-nav" class="fixed bottom-0 left-0 right-0 z-30 bg-card border-t border-border lg:hidden" aria-label="Mobile navigation">
+        <div class="flex items-center justify-around h-16 px-2">
+          <a href="index.html" class="flex flex-col items-center gap-1 px-3 py-1.5 text-muted hover:text-heading transition-colors duration-200">
+            <i class="ph-bold ph-house text-xl"></i>
+            <span class="text-[10px] font-medium">Home</span>
+          </a>
+          <a href="trade-history.html" class="flex flex-col items-center gap-1 px-3 py-1.5 text-muted hover:text-heading transition-colors duration-200">
+            <i class="ph-bold ph-chart-line-up text-xl"></i>
+            <span class="text-[10px] font-medium">Trades</span>
+          </a>
+          <a href="pnl-analytics.html" class="flex flex-col items-center gap-1 px-3 py-1.5 text-muted hover:text-heading transition-colors duration-200">
+            <i class="ph-bold ph-trophy text-xl"></i>
+            <span class="text-[10px] font-medium">Performance</span>
+          </a>
+          <a href="payout-history.html" class="flex flex-col items-center gap-1 px-3 py-1.5 text-muted hover:text-heading transition-colors duration-200">
+            <i class="ph-bold ph-money text-xl"></i>
+            <span class="text-[10px] font-medium">Payouts</span>
+          </a>
+          <button id="mobile-more-btn" class="flex flex-col items-center gap-1 px-3 py-1.5 text-muted hover:text-heading transition-colors duration-200" aria-label="More options">
+            <i class="ph-bold ph-dots-three-outline text-xl"></i>
+            <span class="text-[10px] font-medium">More</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- ── Mobile "More" Bottom Sheet ─────────────────────────────── -->
+      <div id="mobile-bottom-sheet" class="fixed inset-0 z-50 opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden" role="dialog" aria-modal="true" aria-label="More options" aria-hidden="true">
+        <!-- Overlay -->
+        <div class="absolute inset-0 bottom-sheet-overlay" id="bottom-sheet-overlay"></div>
+
+        <!-- Sheet -->
+        <div class="absolute bottom-0 left-0 right-0 bg-card rounded-t-2xl border-t border-border transform translate-y-full transition-transform duration-300 ease-out" id="bottom-sheet-content">
+          <!-- Drag handle -->
+          <div class="flex justify-center pt-3 pb-2">
+            <div class="w-10 h-1 rounded-full bg-border"></div>
+          </div>
+
+          <!-- Sheet menu -->
+          <div class="px-4 pb-6 space-y-1">
+            <p class="text-[10px] font-semibold uppercase tracking-[0.1em] text-muted/50 px-3 py-2">
+              More
+            </p>
+            <a href="my-challenge-status.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text hover:bg-subtle transition-colors duration-200">
+              <i class="ph-bold ph-flag-banner text-lg text-warn"></i>
+              <span class="text-sm font-medium">Challenges</span>
+            </a>
+            <a href="risk-violations.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text hover:bg-subtle transition-colors duration-200">
+              <i class="ph-bold ph-shield-warning text-lg text-negative"></i>
+              <span class="text-sm font-medium">Risk Center</span>
+            </a>
+            <a href="my-tickets.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text hover:bg-subtle transition-colors duration-200">
+              <i class="ph-bold ph-headset text-lg text-accent-blue"></i>
+              <span class="text-sm font-medium">Support</span>
+            </a>
+            <a href="platform-updates.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text hover:bg-subtle transition-colors duration-200">
+              <i class="ph-bold ph-megaphone text-lg text-warn"></i>
+              <span class="text-sm font-medium">Announcements</span>
+            </a>
+            <a href="appearance.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text hover:bg-subtle transition-colors duration-200">
+              <i class="ph-bold ph-gear text-lg text-muted"></i>
+              <span class="text-sm font-medium">Settings</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  <script defer="" src="index.js"></script></body>
+</html>

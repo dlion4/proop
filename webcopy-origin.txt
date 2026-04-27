@@ -1,0 +1,236 @@
+Uri: https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\css2
+Content Type: text/css
+
+Uri: https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZg.ttf
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\s\inter\v20\UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZg.ttf
+Content Type: font/ttf
+
+Uri: https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYMZg.ttf
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\s\inter\v20\UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYMZg.ttf
+Content Type: font/ttf
+
+Uri: https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fMZg.ttf
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\s\inter\v20\UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fMZg.ttf
+Content Type: font/ttf
+
+Uri: https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZg.ttf
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\s\inter\v20\UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZg.ttf
+Content Type: font/ttf
+
+Uri: https://proop-vault-html-dashboard.vercel.app/
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\index.htm
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/account-limits.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\account-limits.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/alerts-flags.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\alerts-flags.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/appearance.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\appearance.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/assets/css/index.css
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\assets\css\index.css
+Content Type: text/css
+
+Uri: https://proop-vault-html-dashboard.vercel.app/assets/images/author1.jpg
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\assets\images\author1.jpg
+Content Type: image/jpeg
+
+Uri: https://proop-vault-html-dashboard.vercel.app/assets/images/favicon.ico
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\assets\images\favicon.ico
+Content Type: image/vnd.microsoft.icon
+
+Uri: https://proop-vault-html-dashboard.vercel.app/assets/images/hero.webp
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\assets\images\hero.webp
+Content Type: image/webp
+
+Uri: https://proop-vault-html-dashboard.vercel.app/assets/images/logo.png
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\assets\images\logo.png
+Content Type: image/png
+
+Uri: https://proop-vault-html-dashboard.vercel.app/assets/images/logo2.png
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\assets\images\logo2.png
+Content Type: image/png
+
+Uri: https://proop-vault-html-dashboard.vercel.app/audit-logs.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\audit-logs.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/available-challenges.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\available-challenges.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/challenges-setup.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\challenges-setup.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/create-ticket.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\create-ticket.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/daily-drawdown.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\daily-drawdown.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/documents.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\documents.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/equity-curve.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\equity-curve.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/identity-verification.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\identity-verification.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/index.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\index.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/index.js
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\index.js
+Content Type: application/javascript
+
+Uri: https://proop-vault-html-dashboard.vercel.app/instruments.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\instruments.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/integrations.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\integrations.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/knowledge-base.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\knowledge-base.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/language.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\language.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/live-stats.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\live-stats.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/maintenance-notices.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\maintenance-notices.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/max-drawdown.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\max-drawdown.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/my-challenge-status.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\my-challenge-status.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/my-funded-accounts.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\my-funded-accounts.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/my-tickets.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\my-tickets.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/notifications-settings.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\notifications-settings.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/orders.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\orders.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/payment-methods.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\payment-methods.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/payout-approvals.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\payout-approvals.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/payout-history.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\payout-history.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/platform-updates.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\platform-updates.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/pnl-analytics.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\pnl-analytics.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/positions.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\positions.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/profile.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\profile.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/profit-split.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\profit-split.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/request-payout.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\request-payout.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/risk-calculator.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\risk-calculator.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/risk-violations.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\risk-violations.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/rules-engine.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\rules-engine.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/rules-objectives.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\rules-objectives.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/scaling-plan.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\scaling-plan.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/security.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\security.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/session-breakdown.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\session-breakdown.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/tax-invoice.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\tax-invoice.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/trade-history.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\trade-history.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/traders.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\traders.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/verification-status.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\verification-status.html
+Content Type: text/html
+
+Uri: https://proop-vault-html-dashboard.vercel.app/win-rate.html
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\win-rate.html
+Content Type: text/html
+
+Uri: https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js
+File Name: C:\Downloaded Web Sites\proop-vault-html-dashboard.vercel.app\@phosphor-icons\web@2.1.1\src\index.js
+Content Type: text/javascript
+
